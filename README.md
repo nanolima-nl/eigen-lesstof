@@ -34,7 +34,7 @@ Lokaal bekijken:
 
 ```bash
 cd site
-npm ci
+npm install
 npm run dev
 ```
 

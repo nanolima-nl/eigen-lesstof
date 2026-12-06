@@ -28,7 +28,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - run: npm ci
+      # npm install in plaats van npm ci: een lockbestand van Windows mist pakketten die alleen op Linux nodig zijn.
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       # Voorbeelden en fragmenten tegen het schema, en geen dode links.
       - run: npm run controleer
