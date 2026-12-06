@@ -38,7 +38,7 @@
               "antwoord": "36",
               "keuzes": ["36", "12", "30", "42"],
               "weergave": { "soort": "tekst", "tekst": "6 + 6 + 6 + 6 + 6 + 6" },
-              "hints": ["Tel eerst 5 rijen van 6.", "5 x 6 = 30. Hoeveel komt erbij?"]
+              "hints": ["Tel eerst vijf keer 6.", "5 x 6 = 30. Hoeveel komt erbij?"]
             },
             {
               "vraag": "Welke som hoort bij 4 groepjes van 7?",
