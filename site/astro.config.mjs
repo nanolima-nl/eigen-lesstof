@@ -15,6 +15,12 @@ export default defineConfig({
             locales: { root: { label: 'Nederlands', lang: 'nl' } },
             logo: { src: './src/assets/logo.svg', alt: 'Stofferblik' },
             favicon: '/favicon.svg',
+            // Naast de SVG: PNG en ICO voor browsers zonder SVG-icoon en voor de zoekresultaten van Google (minstens 48 pixels).
+            head: [
+                { tag: 'link', attrs: { rel: 'icon', href: '/eigen-lesstof/favicon.ico', sizes: '48x48' } },
+                { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/eigen-lesstof/favicon-96.png', sizes: '96x96' } },
+                { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/eigen-lesstof/apple-touch-icon.png' } }
+            ],
             customCss: ['./src/styles/huisstijl.css'],
             components: { Footer: './src/components/Voet.astro', SocialIcons: './src/components/NaarStofferblik.astro' },
             editLink: { baseUrl: 'https://github.com/nanolima-nl/eigen-lesstof/edit/main/site/' },
