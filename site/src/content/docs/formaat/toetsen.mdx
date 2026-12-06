@@ -1,0 +1,58 @@
+---
+title: Toetsen
+description: Een eigen toets over de leerdoelen van een module of over een woordenlijst, met tijd en voldoende-grens.
+---
+
+Een module kan toetsen hebben: over haar leerdoelen (soort `leerdoelen`) of over een woordenlijst (soort `woordenlijst`). Een
+toets gebruikt alleen wat in dezelfde module staat, plus eventueel leerdoelen uit de leerlijn van de app.
+
+| Veld | Verplicht | Betekenis |
+|---|---|---|
+| `naam` | Ja | Uniek in de module |
+| `soort` | Ja | `leerdoelen` of `woordenlijst` |
+| `vak` | Nee | Een [vakcode](/eigen-lesstof/formaat/leerdoelen/#vakken) |
+| `tijdMinuten` | Nee, standaard 30 | 5 tot en met 120 |
+| `voldoendePercentage` | Nee, standaard 80 | Daaronder moet het kind het opnieuw oefenen |
+
+## Over leerdoelen
+
+```json def=toets
+{
+  "naam": "Toets tafels van 6, 7 en 8",
+  "soort": "leerdoelen",
+  "vak": "rekenen_wiskunde",
+  "tijdMinuten": 15,
+  "doorElkaar": true,
+  "onderdelen": [
+    { "leerdoel": "Tafels van 6, 7 en 8", "naam": "Uit het hoofd", "niveau": 2, "aantal": 6 },
+    { "leerdoel": "Tafels van 6, 7 en 8", "naam": "Verhaaltjessommen", "niveau": 3, "aantal": 4 }
+  ]
+}
+```
+
+`onderdelen` staan in de volgorde van de toets. Elk onderdeel heeft:
+
+- `leerdoel` (de naam van een leerdoel uit het bestand) **of** `leerlijnCode` (een leerdoel uit de leerlijn);
+- `naam`, uniek in de toets;
+- optioneel `niveau`, en `aantal` vragen (weggelaten: alle vragen).
+
+Met `doorElkaar` komen de vragen door elkaar. Met `maaktBeheerst` maakt een voldoende het leerdoel meteen beheerst.
+
+## Over een woordenlijst
+
+```json def=toets
+{
+  "naam": "Dictee mijn woorden",
+  "soort": "woordenlijst",
+  "woordenlijst": "Mijn woorden",
+  "categoriecodes": ["dt", "eij"],
+  "nieuweCategoriecodes": ["eij"],
+  "dicteeVragen": 10,
+  "categorieVragen": 4
+}
+```
+
+- `woordenlijst`: de naam van een lijst uit het bestand.
+- `categoriecodes`: wat getoetst wordt.
+- `nieuweCategoriecodes`: de categorieën die nieuw zijn; ongeveer de helft van de vragen gaat daarover.
+- `dicteeVragen` (standaard 20) en `categorieVragen` (standaard 10): hoeveel vragen van elke soort.

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Landen en hoofdsteden van Europa",
+  "beschrijving": "Landen herkennen op de kaart en hoofdsteden aanwijzen.",
+  "bron": "Voorbeeld uit de handleiding eigen lesstof",
+  "leerdoelen": [
+    {
+      "naam": "Landen van Europa",
+      "vak": "aardrijkskunde",
+      "beschrijving": "Het kind herkent grote landen van Europa op de kaart.",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "vragen": [
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Frankrijk", "keuzes": ["Frankrijk", "Spanje", "Duitsland"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 46.6, "lon": 2.4 }] } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Spanje", "keuzes": ["Spanje", "Portugal", "Italië"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 40.2, "lon": -3.6 }] } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Duitsland", "keuzes": ["Duitsland", "Polen", "Frankrijk"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 51.0, "lon": 10.3 }] } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Italië", "keuzes": ["Italië", "Griekenland", "Spanje"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 42.8, "lon": 12.6 }] } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Polen", "keuzes": ["Polen", "Duitsland", "Oekraïne"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 52.1, "lon": 19.4 }] } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Zweden", "keuzes": ["Zweden", "Noorwegen", "Finland"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 62.5, "lon": 16.0 }] } }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "juist-onjuist",
+          "vragen": [
+            { "vraag": "Het gekleurde land is Noorwegen.", "antwoord": "Juist", "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 61.5, "lon": 9.0 }] } },
+            { "vraag": "Het gekleurde land is Portugal.", "antwoord": "Onjuist", "uitleg": "Dit is Spanje. Portugal ligt er links naast.", "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 40.2, "lon": -3.6 }] } },
+            { "vraag": "Het gekleurde land is Italië.", "antwoord": "Juist", "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 42.8, "lon": 12.6 }] } },
+            { "vraag": "Het gekleurde land is Finland.", "antwoord": "Onjuist", "uitleg": "Dit is Zweden. Finland ligt er rechts naast.", "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 62.5, "lon": 16.0 }] } },
+            { "vraag": "Het gekleurde land is Polen.", "antwoord": "Juist", "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 52.1, "lon": 19.4 }] } }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Hoofdsteden van Europa",
+      "vak": "aardrijkskunde",
+      "beschrijving": "Het kind wijst hoofdsteden van Europa aan op de kaart.",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "kaart-aanwijzen",
+          "vragen": [
+            { "vraag": "Wijs Madrid aan.", "ondergrond": "europa", "antwoord": "Madrid", "stippen": [{ "naam": "Madrid", "lat": 40.42, "lon": -3.70 }, { "naam": "Rome", "lat": 41.90, "lon": 12.50 }, { "naam": "Berlijn", "lat": 52.52, "lon": 13.40 }] },
+            { "vraag": "Wijs Rome aan.", "ondergrond": "europa", "antwoord": "Rome", "stippen": [{ "naam": "Madrid", "lat": 40.42, "lon": -3.70 }, { "naam": "Rome", "lat": 41.90, "lon": 12.50 }, { "naam": "Stockholm", "lat": 59.33, "lon": 18.07 }] },
+            { "vraag": "Wijs Berlijn aan.", "ondergrond": "europa", "antwoord": "Berlijn", "stippen": [{ "naam": "Berlijn", "lat": 52.52, "lon": 13.40 }, { "naam": "Athene", "lat": 37.98, "lon": 23.73 }, { "naam": "Madrid", "lat": 40.42, "lon": -3.70 }] },
+            { "vraag": "Wijs Stockholm aan.", "ondergrond": "europa", "antwoord": "Stockholm", "stippen": [{ "naam": "Stockholm", "lat": 59.33, "lon": 18.07 }, { "naam": "Rome", "lat": 41.90, "lon": 12.50 }, { "naam": "Athene", "lat": 37.98, "lon": 23.73 }] },
+            { "vraag": "Wijs Athene aan.", "ondergrond": "europa", "antwoord": "Athene", "stippen": [{ "naam": "Athene", "lat": 37.98, "lon": 23.73 }, { "naam": "Berlijn", "lat": 52.52, "lon": 13.40 }, { "naam": "Stockholm", "lat": 59.33, "lon": 18.07 }] }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "invullen",
+          "vragen": [
+            { "vraag": "Wat is de hoofdstad van Frankrijk?", "antwoord": "Parijs" },
+            { "vraag": "Wat is de hoofdstad van Duitsland?", "antwoord": "Berlijn" },
+            { "vraag": "Wat is de hoofdstad van Italië?", "antwoord": "Rome" },
+            { "vraag": "Wat is de hoofdstad van Zweden?", "antwoord": "Stockholm" },
+            { "vraag": "Wat is de hoofdstad van Griekenland?", "antwoord": "Athene", "ookGoed": ["Athens"] },
+            { "vraag": "Wat is de hoofdstad van Spanje?", "antwoord": "Madrid" }
+          ]
+        }
+      ]
+    }
+  ]
+}

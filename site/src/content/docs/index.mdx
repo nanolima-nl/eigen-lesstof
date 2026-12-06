@@ -1,0 +1,60 @@
+---
+title: Eigen lesstof maken voor Stofferblik
+description: Zelf oefeningen en vragen maken voor je kind of je klas, in de app, met je eigen AI-hulp of als bestand. Met voorbeelden en het volledige pakketformaat.
+template: splash
+hero:
+  tagline: Zelf oefeningen maken voor je kind of je klas. Een les over het verkeer, de woorden van deze week, de tafels die nog niet lukken. Ze komen in de app naast de rest van de lesstof.
+  actions:
+    - text: Snel beginnen
+      link: /eigen-lesstof/snel-beginnen/
+      icon: right-arrow
+    - text: Voorbeelden bekijken
+      link: /eigen-lesstof/voorbeelden/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+[Stofferblik](https://www.stofferblik.nl/) is een oefenapp voor de basisschool, groep 3 tot en met 8. De app oefent de
+leerdoelen van de [leerlijnen voor rekenen en taal](https://www.stofferblik.nl/leerdoelen). Daarnaast kun je als ouder of
+leraar **eigen lesstof** maken: leerdoelen met je eigen vragen, woordenlijsten en toetsen. Je kind oefent ze op dezelfde manier
+als de rest, met niveaus, hints en uitleg na een fout.
+
+## Drie manieren om te maken
+
+<CardGrid>
+    <Card title="In de app" icon="pencil">
+        Een wizard leidt je stap voor stap door een leerdoel: niveaus, oefenvorm, vragen, terugkoppeling. Vragen kun je ook
+        uit Excel plakken. [Zo werkt het](/eigen-lesstof/maken-in-de-app/).
+    </Card>
+    <Card title="Met je eigen AI-hulp" icon="rocket">
+        Geef de instructie aan je eigen AI-hulp en vertel wat je wilt oefenen. Je krijgt een bestand dat je importeert.
+        [Zo werkt het](/eigen-lesstof/maken-met-ai/).
+    </Card>
+    <Card title="Als bestand" icon="document">
+        Schrijf zelf een pakket in JSON, of maak het met een script. Met een [JSON Schema](/eigen-lesstof/formaat/schema/) ziet
+        je editor meteen wat er niet klopt. [Zo werkt het](/eigen-lesstof/maken-als-bestand/).
+    </Card>
+</CardGrid>
+
+## Wat je kunt maken
+
+- **Leerdoelen met eigen vragen**, in elf oefenvormen: meerkeuze, invullen, een getal, koppelen, volgorde, woorden aanwijzen,
+  een getallenlijn, de klok zetten, een stip op de kaart en meer. Zie [Oefenvormen](/eigen-lesstof/formaat/oefenvormen/).
+- **Weergaven boven een vraag**: een tabel, een staafdiagram of lijngrafiek, een klok, een hoek, een landkaart met een gekleurd
+  land. De app tekent ze zelf. Zie [Weergaven](/eigen-lesstof/formaat/weergaven/).
+- **Woordenlijsten** voor spelling, met je eigen categorieën: herkennen, dictee, zinnendictee, werkwoordsvormen. Zie
+  [Woordenlijsten](/eigen-lesstof/formaat/woordenlijsten/).
+- **Uitleg vooraf**: een paar kaarten met de regel, een voorbeeld en een proefvraag, die je kind ziet voordat het begint.
+- **Toetsen** over je eigen leerdoelen of over een woordenlijst.
+
+Alles wat bij elkaar hoort, staat in een **module**. Een module wijs je in één keer toe aan je kind of je klas, en je kunt haar
+[met een link delen](/eigen-lesstof/delen/) met andere ouders of leraren.
+
+## Voor wie
+
+- **Ouders** die hun kind iets extra's willen laten oefenen: de woorden van de week, de topografie van een spreekbeurt, de
+  tafels.
+- **Leraren en bijlesgevers** die hun eigen oefeningen klaarzetten voor de klas of voor één leerling.
+
+Eigen lesstof maken en ontvangen kan met een abonnement op Stofferblik. Kijk op [stofferblik.nl](https://www.stofferblik.nl/eigen-lesstof) wat er verder in de app zit.

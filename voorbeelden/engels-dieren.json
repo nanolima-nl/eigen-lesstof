@@ -1,0 +1,69 @@
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Engels: dieren",
+  "beschrijving": "Tien dieren in het Engels: koppelen, kiezen en zelf schrijven.",
+  "bron": "Voorbeeld uit de handleiding eigen lesstof",
+  "leerdoelen": [
+    {
+      "naam": "Dieren in het Engels",
+      "vak": "engels",
+      "beschrijving": "Het kind kent de Engelse woorden voor tien dieren en kan ze schrijven.",
+      "uitleg": {
+        "kaarten": [
+          { "soort": "regel", "tekst": "Veel dieren hebben in het Engels een naam die op het Nederlands lijkt. Andere moet je leren." },
+          { "soort": "voorbeeld", "tekst": "Lijkt op het Nederlands: kat is cat, muis is mouse.", "stappen": ["Heel anders: hond is dog.", "Ook anders: vogel is bird."] },
+          {
+            "soort": "proberen",
+            "vraag": "Wat is 'paard' in het Engels?",
+            "oefenvorm": "meerkeuze",
+            "antwoord": "horse",
+            "keuzes": ["horse", "house", "hose"],
+            "uitleg": "Een paard is a horse. A house is een huis."
+          }
+        ]
+      },
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "koppelen",
+          "beschrijving": "Het Nederlandse en het Engelse woord koppelen.",
+          "vragen": [
+            { "vraag": "Koppel het Nederlandse woord aan het Engelse woord.", "paren": [{ "links": "hond", "rechts": "dog" }, { "links": "kat", "rechts": "cat" }, { "links": "vogel", "rechts": "bird" }] },
+            { "vraag": "Koppel het Nederlandse woord aan het Engelse woord.", "paren": [{ "links": "paard", "rechts": "horse" }, { "links": "koe", "rechts": "cow" }, { "links": "varken", "rechts": "pig" }] },
+            { "vraag": "Koppel het Nederlandse woord aan het Engelse woord.", "paren": [{ "links": "muis", "rechts": "mouse" }, { "links": "vis", "rechts": "fish" }, { "links": "schaap", "rechts": "sheep" }] },
+            { "vraag": "Koppel het Nederlandse woord aan het Engelse woord.", "paren": [{ "links": "konijn", "rechts": "rabbit" }, { "links": "hond", "rechts": "dog" }, { "links": "koe", "rechts": "cow" }] },
+            { "vraag": "Koppel het Nederlandse woord aan het Engelse woord.", "paren": [{ "links": "schaap", "rechts": "sheep" }, { "links": "vogel", "rechts": "bird" }, { "links": "konijn", "rechts": "rabbit" }] }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "meerkeuze",
+          "beschrijving": "Het goede Engelse woord kiezen.",
+          "vragen": [
+            { "vraag": "Wat is 'varken' in het Engels?", "antwoord": "pig", "keuzes": ["pig", "big", "dog"] },
+            { "vraag": "Wat is 'schaap' in het Engels?", "antwoord": "sheep", "keuzes": ["sheep", "ship", "shop"], "letOp": [{ "antwoord": "ship", "tekst": "A ship is een schip. Een schaap is a sheep, met ee." }] },
+            { "vraag": "Wat is 'konijn' in het Engels?", "antwoord": "rabbit", "keuzes": ["rabbit", "robot", "carrot"] },
+            { "vraag": "Wat is 'koe' in het Engels?", "antwoord": "cow", "keuzes": ["cow", "cat", "crow"] },
+            { "vraag": "Wat is 'vis' in het Engels?", "antwoord": "fish", "keuzes": ["fish", "fist", "dish"] },
+            { "vraag": "Wat is 'muis' in het Engels?", "antwoord": "mouse", "keuzes": ["mouse", "moose", "house"] }
+          ]
+        },
+        {
+          "niveau": 3,
+          "oefenvorm": "invullen",
+          "beschrijving": "Het Engelse woord zelf schrijven.",
+          "vragen": [
+            { "vraag": "Schrijf in het Engels: hond", "antwoord": "dog", "ookGoed": ["a dog"], "hints": ["Het begint met een d."] },
+            { "vraag": "Schrijf in het Engels: paard", "antwoord": "horse", "ookGoed": ["a horse"], "letOp": [{ "antwoord": "house", "tekst": "A house is een huis. Paard is horse, met een r." }] },
+            { "vraag": "Schrijf in het Engels: vogel", "antwoord": "bird", "ookGoed": ["a bird"] },
+            { "vraag": "Schrijf in het Engels: kat", "antwoord": "cat", "ookGoed": ["a cat"] },
+            { "vraag": "Schrijf in het Engels: varken", "antwoord": "pig", "ookGoed": ["a pig"] },
+            { "vraag": "Schrijf in het Engels: schaap", "antwoord": "sheep", "ookGoed": ["a sheep"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

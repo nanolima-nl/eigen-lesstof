@@ -1,0 +1,187 @@
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Alle oefenvormen en weergaven",
+  "beschrijving": "Van elke oefenvorm en elke weergave een voorbeeld. Om te bekijken, niet om mee te oefenen: de meeste niveaus hebben te weinig vragen om te publiceren.",
+  "bron": "Voorbeeld uit de handleiding eigen lesstof",
+  "beeldbanken": [
+    {
+      "naam": "Vormen",
+      "afbeeldingen": [
+        {
+          "naam": "rood-vierkant",
+          "altTekst": "Een rood vierkant",
+          "bestand": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgZmlsbD0iI2UxMWQ0OCIvPjwvc3ZnPg=="
+        }
+      ]
+    }
+  ],
+  "leerdoelen": [
+    {
+      "naam": "Kiezen",
+      "vak": "rekenen_wiskunde",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "vragen": [
+            {
+              "vraag": "Hoeveel is 12 + 9?",
+              "antwoord": "21",
+              "keuzes": ["21", "20", "22", "31"],
+              "uitleg": "12 + 8 = 20, en nog 1 erbij is 21.",
+              "hints": ["Maak eerst 20.", "12 + 8 = 20."],
+              "letOp": [{ "antwoord": "31", "tekst": "Je telde 9 bij de tientallen op. 9 is 9 enen." }]
+            },
+            {
+              "vraag": "Welk getal is het kleinst?",
+              "antwoord": "0,5",
+              "keuzes": ["2", "1", "0,5"],
+              "vasteVolgorde": true
+            }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "meerdere-goed",
+          "vragen": [
+            { "vraag": "Welke getallen zijn even?", "antwoorden": ["4", "10"], "keuzes": ["3", "4", "7", "10"] }
+          ]
+        },
+        {
+          "niveau": 3,
+          "oefenvorm": "juist-onjuist",
+          "vragen": [
+            { "vraag": "7 x 8 = 54", "antwoord": "Onjuist", "uitleg": "7 x 8 = 56." }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Typen",
+      "vak": "nederlands",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "invullen",
+          "hoofdlettergevoelig": true,
+          "vragen": [
+            { "vraag": "Wat is de hoofdstad van Nederland?", "antwoord": "Amsterdam" }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "getal",
+          "vragen": [
+            { "vraag": "Hoeveel is de helft van 7?", "antwoord": 3.5, "letOp": [{ "antwoord": 3, "tekst": "Bijna: de helft van 6 is 3, van 7 is het een half meer." }] }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Ordenen",
+      "vak": "nederlands",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "koppelen",
+          "vragen": [
+            { "vraag": "Koppel het woord aan het tegenovergestelde.", "paren": [{ "links": "groot", "rechts": "klein" }, { "links": "warm", "rechts": "koud" }, { "links": "snel", "rechts": "langzaam" }] }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "volgorde",
+          "vragen": [
+            { "vraag": "Zet de dagen in de goede volgorde.", "volgorde": ["maandag", "dinsdag", "woensdag", "donderdag"] }
+          ]
+        },
+        {
+          "niveau": 3,
+          "oefenvorm": "woorden-aanwijzen",
+          "vragen": [
+            { "vraag": "Tik de werkwoorden aan.", "tekst": "De kat [slaapt] en de hond [blaft]." }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Aanwijzen",
+      "vak": "rekenen_wiskunde",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "getallenlijn",
+          "vragen": [
+            { "vraag": "Waar staat 70?", "van": 0, "tot": 100, "stap": 10, "getalElke": 50, "antwoord": 70 }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "klok-zetten",
+          "vragen": [
+            { "vraag": "Zet de klok op half vier.", "antwoord": "3:30", "begintijd": "12:00", "minutenstap": 30 }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Op de kaart",
+      "vak": "aardrijkskunde",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "kaart-aanwijzen",
+          "vragen": [
+            { "vraag": "Wijs Parijs aan.", "ondergrond": "FR", "antwoord": "Parijs", "stippen": [{ "naam": "Parijs", "lat": 48.86, "lon": 2.35 }, { "naam": "Lyon", "lat": 45.76, "lon": 4.84 }] }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Lezen",
+      "vak": "nederlands",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "leesteksten": [
+            {
+              "tekst": "De bever bouwt een dam van takken en modder. Achter de dam komt het water hoger te staan. Zo kan de bever onder water naar zijn hol zwemmen, waar hij veilig is.",
+              "vragen": [
+                { "vraag": "Waarom bouwt de bever een dam?", "antwoord": "Zodat hij onder water naar zijn hol kan", "keuzes": ["Zodat hij onder water naar zijn hol kan", "Omdat hij van takken houdt", "Om vissen te vangen"] },
+                { "vraag": "Waarvan maakt de bever een dam?", "antwoord": "Van takken en modder", "keuzes": ["Van takken en modder", "Van stenen", "Van zand en gras"] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Weergaven",
+      "vak": "rekenen_wiskunde",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "vragen": [
+            { "vraag": "Wat is de uitkomst?", "antwoord": "15", "keuzes": ["15", "14", "16"], "weergave": { "soort": "tekst", "tekst": "8 + 7" } },
+            { "vraag": "Welke vorm zie je?", "antwoord": "Een vierkant", "keuzes": ["Een vierkant", "Een cirkel", "Een driehoek"], "weergave": { "soort": "afbeelding", "afbeelding": "Vormen/rood-vierkant" } },
+            { "vraag": "Hoeveel fietsers telde de klas op dinsdag?", "antwoord": "5", "keuzes": ["3", "5", "8"], "weergave": { "soort": "tabel", "kop": ["Dag", "Fietsers"], "rijen": [["maandag", "3"], ["dinsdag", "5"], ["woensdag", "8"]] } },
+            { "vraag": "Op welke dag regende het het meest?", "antwoord": "woensdag", "keuzes": ["maandag", "dinsdag", "woensdag"], "weergave": { "soort": "staafdiagram", "staven": [{ "naam": "maandag", "waarde": 4 }, { "naam": "dinsdag", "waarde": 2 }, { "naam": "woensdag", "waarde": 7 }] } },
+            { "vraag": "In welke maand was het het warmst?", "antwoord": "juli", "keuzes": ["mei", "juni", "juli"], "weergave": { "soort": "lijngrafiek", "punten": [{ "naam": "mei", "waarde": 17 }, { "naam": "juni", "waarde": 20 }, { "naam": "juli", "waarde": 23 }], "asBegin": 10 } },
+            { "vraag": "Welke klas las in maart de meeste boeken?", "antwoord": "groep 6", "keuzes": ["groep 5", "groep 6"], "weergave": { "soort": "lijngrafiek", "lijnen": ["groep 5", "groep 6"], "punten": [{ "naam": "jan", "waarden": [12, 10] }, { "naam": "feb", "waarden": [14, 15] }, { "naam": "mrt", "waarden": [13, 18] }] } },
+            { "vraag": "Welke kleur kozen de meeste kinderen?", "antwoord": "blauw", "keuzes": ["rood", "blauw", "groen"], "weergave": { "soort": "cirkeldiagram", "delen": [{ "naam": "rood", "waarde": 6 }, { "naam": "blauw", "waarde": 11 }, { "naam": "groen", "waarde": 7 }] } },
+            { "vraag": "Hoeveel vormen hebben precies 4 hoeken?", "antwoord": "2", "keuzes": ["1", "2", "3"], "weergave": { "soort": "vormen", "vormen": ["driehoek", "vierkant", "cirkel", "ruit"] } },
+            { "vraag": "Hoeveel stippen zie je?", "antwoord": "13", "keuzes": ["12", "13", "14"], "weergave": { "soort": "tienveld", "aantal": 13 } },
+            { "vraag": "Hoeveel streepjes zijn het?", "antwoord": "8", "keuzes": ["7", "8", "9"], "weergave": { "soort": "turven", "aantal": 8 } },
+            { "vraag": "Hoe laat is het?", "antwoord": "kwart over twee", "keuzes": ["kwart over twee", "kwart voor twee", "kwart over drie"], "weergave": { "soort": "klok", "tijd": "2:15" } },
+            { "vraag": "Hoe groot is deze hoek?", "antwoord": "60 graden", "keuzes": ["60 graden", "120 graden", "90 graden"], "weergave": { "soort": "hoek", "graden": 60, "gradenboog": true, "vanaf": "rechts" } },
+            { "vraag": "Welk land is gekleurd?", "antwoord": "Zwitserland", "keuzes": ["Zwitserland", "Oostenrijk", "België"], "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 46.8, "lon": 8.2 }] } }
+          ]
+        }
+      ]
+    }
+  ]
+}

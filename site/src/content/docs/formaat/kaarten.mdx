@@ -1,0 +1,80 @@
+---
+title: Kaarten
+description: Topografie in eigen lesstof - een land, provincie, rivier of zee laten kleuren, of een stip laten aanwijzen, op de kaarten van de app.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Voor topografie gebruik je de kaarten van de app. Een module levert nooit eigen kaartmateriaal: ze kiest een **ondergrond** en
+wijst met coördinaten (breedtegraad `lat`, lengtegraad `lon`) aan. Op een ondergrond staan altijd de landsgrenzen en nooit
+namen, zodat een kaart niet het antwoord verraadt.
+
+## Ondergronden
+
+| Soort | Waarde van `ondergrond` |
+|---|---|
+| Wereld | `wereld` |
+| Werelddeel | `europa`, `azie`, `afrika`, `noord-amerika`, `zuid-amerika`, `oceanie` |
+| Groep landen | `benelux`, `scandinavie`, `britse-eilanden`, `middellandse-zee`, `midden-amerika-caribisch`, `midden-oosten` |
+| Land | De landcode, bijvoorbeeld `NL`, `BE` of `FR` |
+
+Alle landcodes staan in de [AI-instructie](/eigen-lesstof/instructie/ai-instructie.md) en in het
+[schema](/eigen-lesstof/schema/nano-pakket.schema.json). Een provincie kleuren kan alleen op de kaart van één land.
+
+## Kleuren: een weergave boven de vraag
+
+Met een [weergave](/eigen-lesstof/formaat/weergaven/) `kaart` kleurt de app een object op de kaart. `markeer` is een lijst
+van objecten met `soort`, `lat` en `lon`.
+
+```json def=vraag-meerkeuze
+{
+  "vraag": "Welk land is gekleurd?",
+  "antwoord": "Zwitserland",
+  "keuzes": ["Zwitserland", "Oostenrijk", "België"],
+  "weergave": { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 46.8, "lon": 8.2 }] }
+}
+```
+
+| `soort` | Wat de app kleurt |
+|---|---|
+| `plaats` | Een stip op de coördinaat |
+| `land` | Het land waarin de coördinaat ligt |
+| `provincie` | De provincie waarin de coördinaat ligt (alleen op de kaart van één land) |
+| `meer`, `zee` | Het meer of de zee waarin de coördinaat ligt |
+| `rivier` | De rivier die het dichtst bij de coördinaat ligt |
+
+Kies bij een land, provincie, meer of zee een punt **midden in het gebied**, niet bij de rand of de kust. Bij een rivier een punt
+**op de rivier**, niet bij een samenvloeiing. Te kleine objecten krijgen een ring, zodat je ze ziet. Op de kaarten staan alleen
+de grotere rivieren en meren; een kleinere rivier of een plaats laat je zien als `plaats`.
+
+## Aanwijzen: de oefenvorm kaart-aanwijzen
+
+Het kind ziet genummerde stippen en tikt de goede aan. Geef minstens 2 `stippen` met een naam; het `antwoord` is de naam van de
+goede stip. De namen gaan niet mee naar de app.
+
+```json def=vraag-kaart-aanwijzen
+{
+  "vraag": "Wijs Rome aan.",
+  "ondergrond": "europa",
+  "antwoord": "Rome",
+  "stippen": [{ "naam": "Madrid", "lat": 40.42, "lon": -3.70 }, { "naam": "Rome", "lat": 41.90, "lon": 12.50 }, { "naam": "Stockholm", "lat": 59.33, "lon": 18.07 }]
+}
+```
+
+Stippen die op een telefoon te dicht bij elkaar liggen, worden geweigerd. Kies dan een kleinere ondergrond, bijvoorbeeld `NL`
+in plaats van `europa`.
+
+## Wat de import controleert
+
+- Een coördinaat buiten de ondergrond is een fout.
+- Bij `land`, `provincie`, `meer` en `zee` moet er op de coördinaat ook echt zo'n gebied liggen, niet te dicht bij de rand.
+- Bij `rivier` moet er een rivier dichtbij liggen, en geen andere rivier bijna even dichtbij.
+
+<Aside type="caution">
+De import controleert **niet** of je het goede object aanwijst: een coördinaat in Oostenrijk terwijl je Zwitserland bedoelt, is
+voor de import gewoon een land. Bij het importeren zie je per vraag wat er gekleurd wordt (*"vraag 3 kleurt: Oostenrijk"*).
+Lees die regels na.
+</Aside>
+
+De kaarten zijn gemaakt met gegevens van [Natural Earth](https://www.naturalearthdata.com/) (publiek domein), met de grenzen
+zoals Nederland ze erkent. Overzeese gebieden staan niet op de kaart van hun land.

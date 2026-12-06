@@ -1,0 +1,58 @@
+---
+title: Opbouw van een pakket
+description: De opbouw van een nano-pakket, het bestandsformaat voor een module met eigen lesstof voor Stofferblik.
+---
+
+Een pakket is één JSON-bestand met één module. Dit is versie 1 van het formaat.
+
+```json def=pakket
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Topografie en verkeer groep 6",
+  "beschrijving": "Korte tekst voor wie de module ontvangt.",
+  "bron": "Waar de inhoud vandaan komt",
+  "indelingen": [],
+  "woordenlijsten": [],
+  "beeldbanken": [],
+  "leerdoelen": [
+    {
+      "naam": "Voorrang",
+      "vak": "verkeer",
+      "niveaus": [{ "niveau": 1, "oefenvorm": "juist-onjuist", "vragen": [{ "vraag": "Verkeer van rechts gaat voor.", "antwoord": "Juist" }] }]
+    }
+  ],
+  "toetsen": []
+}
+```
+
+| Veld | Verplicht | Betekenis |
+|---|---|---|
+| `$schema` | Nee | Het [JSON Schema](/eigen-lesstof/formaat/schema/), voor je editor. De import doet er niets mee |
+| `formaat` | Ja | Altijd `nano-pakket` |
+| `versie` | Ja | Altijd `1` |
+| `naam` | Ja | Naam van de module, hoogstens 100 tekens. Bestaat er al een module met deze naam, dan wordt die bijgewerkt |
+| `beschrijving` | Nee | Staat ook op de pagina die iemand ziet als je de module [met een link deelt](/eigen-lesstof/delen/) |
+| `bron` | Nee | Waar de inhoud vandaan komt |
+| `leerdoelen` | Ja, minstens één | Zie [Leerdoelen en niveaus](/eigen-lesstof/formaat/leerdoelen/) |
+| `indelingen`, `woordenlijsten` | Nee | Zie [Woordenlijsten](/eigen-lesstof/formaat/woordenlijsten/) |
+| `beeldbanken` | Nee | Zie [Beeldbanken](/eigen-lesstof/formaat/beeldbanken/) |
+| `toetsen` | Nee | Zie [Toetsen](/eigen-lesstof/formaat/toetsen/) |
+
+## Regels voor het hele bestand
+
+- **Nederlandse namen en waarden.** `vraag`, `antwoord`, `meerkeuze`, `kaart`.
+- **Elk veld heeft één schrijfwijze.** Een lijst is een JSON-lijst, een getal een JSON-getal, tekst een JSON-tekst.
+- **Onbekende velden geven een fout.** Ook een veld dat niet bij de oefenvorm van het niveau hoort.
+- **Niets wordt afgekapt.** Tekst is hoogstens 500 tekens, een leestekst hoogstens 4000. Te lang is een fout.
+- **Verwijzen gaat op naam, binnen het bestand.** Een niveau noemt een woordenlijst uit hetzelfde bestand, een vraag een plaatje
+  uit een beeldbank in hetzelfde bestand. Alleen `leerlijnCode` en `ondergrond` wijzen naar iets in de app.
+- **Een module levert geen eigen kaarten.** Ze kiest een [ondergrond uit de app](/eigen-lesstof/formaat/kaarten/).
+- **Alles of niets.** Staat er een fout in, dan wordt niets opgeslagen. De import meldt alle fouten tegelijk, met de plek erbij:
+  eerst wat niet aan de vorm voldoet, en als dat klopt alles over de inhoud.
+
+## Wat de import niet controleert
+
+De import controleert de **vorm**: de velden, de waarden, de verwijzingen, de lengtes. Of een antwoord klopt, of een coördinaat
+in het goede land ligt, of een vraag te moeilijk is: dat kijk jij na, bij **Proberen** in de app.

@@ -1,0 +1,72 @@
+---
+title: Lesstof maken als bestand
+description: Een module schrijven als JSON-bestand in het formaat nano-pakket, met de hand of met een script, en importeren in Stofferblik.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Een module is één JSON-bestand in het formaat `nano-pakket`. Daarin staan de leerdoelen met hun vragen, en eventueel
+woordenlijsten, plaatjes en toetsen. Dit is handig als je veel vragen hebt, als je een module wilt bijhouden in een
+versiebeheersysteem, of als je vragen met een script maakt.
+
+## Het kleinste pakket
+
+```json
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Hoofdsteden",
+  "leerdoelen": [
+    {
+      "naam": "Hoofdsteden van Europa",
+      "vak": "aardrijkskunde",
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "vragen": [
+            { "vraag": "Wat is de hoofdstad van Frankrijk?", "antwoord": "Parijs", "keuzes": ["Parijs", "Lyon", "Marseille"] },
+            { "vraag": "Wat is de hoofdstad van Italië?", "antwoord": "Rome", "keuzes": ["Rome", "Milaan", "Napels"] },
+            { "vraag": "Wat is de hoofdstad van Spanje?", "antwoord": "Madrid", "keuzes": ["Madrid", "Barcelona", "Sevilla"] },
+            { "vraag": "Wat is de hoofdstad van Duitsland?", "antwoord": "Berlijn", "keuzes": ["Berlijn", "München", "Hamburg"] },
+            { "vraag": "Wat is de hoofdstad van Polen?", "antwoord": "Warschau", "keuzes": ["Warschau", "Krakau", "Gdańsk"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Dat is genoeg om te importeren en te publiceren: één leerdoel, één niveau, vijf vragen.
+
+## De regels in het kort
+
+- **Alles in het Nederlands.** De veldnamen en vaste waarden zijn Nederlands: `vraag`, `antwoord`, `meerkeuze`.
+- **Elk veld heeft één schrijfwijze.** Een lijst is een JSON-lijst, een getal een JSON-getal (`42`, niet `"42"`).
+- **Onbekende velden geven een fout**, en een veld dat niet bij de oefenvorm hoort ook. De import kapt niets af en negeert niets:
+  zo merk je een tikfout meteen.
+- **Een module staat op zichzelf.** Een vraag verwijst naar een woordenlijst of plaatje in hetzelfde bestand, op naam. Alleen
+  `leerlijnCode` (de leerlijn van de app) en `ondergrond` (de kaarten van de app) wijzen naar iets buiten het bestand.
+- **Opnieuw importeren werkt bij.** Een module met dezelfde naam wordt bijgewerkt, niet dubbel aangemaakt.
+- **Alles of niets.** Staat er een fout in het bestand, dan wordt er niets opgeslagen. De import meldt alle fouten tegelijk, met de
+  plek erbij.
+
+Alle velden staan bij [Pakketformaat](/eigen-lesstof/formaat/opbouw/).
+
+## Een editor die meekijkt
+
+Zet bovenaan `"$schema"` zoals in het voorbeeld. Een editor als Visual Studio Code toont dan bij elk veld wat het betekent, vult
+vaste waarden aan en onderstreept fouten terwijl je typt. Meer bij [JSON Schema](/eigen-lesstof/formaat/schema/).
+
+<Aside type="tip" title="Met een script">
+Veel vragen die op elkaar lijken, zoals alle sommen van een tafel of alle provincies met hun hoofdstad, maak je het snelst met
+een klein script. Lees je gegevens uit een spreadsheet, zet ze om naar het formaat en schrijf het bestand weg. Controleer het
+resultaat met het schema voordat je het importeert.
+</Aside>
+
+## Een module uit de app als begin
+
+Op de pagina van een module kies je op een computer **Downloaden** om de module als pakket op te slaan. Zo zie je hoe een module die je in de
+wizard maakte er als bestand uitziet, en kun je haar uitbreiden en opnieuw importeren.

@@ -1,0 +1,60 @@
+---
+title: Lesstof maken met je eigen AI-hulp
+description: Met de instructie van Stofferblik en je eigen AI-hulp (een chatbot) maak je in een paar minuten een complete module met vragen, die je daarna nakijkt en importeert.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+De app heeft zelf geen AI. Wel kun je je eigen AI-hulp gebruiken, zoals een chatbot die je al kent. Je geeft die een
+**instructie** met het formaat en de regels voor goede vragen. De AI maakt een bestand dat je importeert.
+
+<Steps>
+
+1. **Haal de instructie.** In de app staat die onder **Lesstof maken met je eigen AI-hulp** bij je lesstof (op een computer, via
+   [app.stofferblik.nl](https://app.stofferblik.nl/login)). Dezelfde instructie staat ook hier:
+   [ai-instructie.md](/eigen-lesstof/instructie/ai-instructie.md).
+
+2. **Geef de instructie aan je AI-hulp**, als bestand of door de tekst te plakken. Vertel er in je eigen woorden bij wat je wilt.
+   Bijvoorbeeld:
+
+   > Maak een module voor groep 5 over de tafels van 3 en 4. Niveau 1 meerkeuze met een plaatje van de som als optelling,
+   > niveau 2 uit het hoofd, niveau 3 verhaaltjessommen. Ongeveer 10 vragen per niveau en een korte uitleg vooraf.
+
+   Hoe preciezer je bent over de groep, de woorden en de soort fouten die je kind maakt, hoe beter de vragen.
+
+3. **Sla het antwoord op als bestand** met de extensie `.json`, bijvoorbeeld `tafels-3-en-4.json`. Veel AI-hulpen bieden het
+   meteen als download aan.
+
+4. **Importeer het bestand** bij je lesstof. Je ziet een voorbeeld en eventuele fouten. Er wordt niets opgeslagen zolang er een
+   fout in staat.
+
+5. **Fouten? Geef ze terug.** Kies **Fouten kopiëren** en plak ze in het gesprek met je AI-hulp: *"De app geeft deze fouten,
+   verbeter het bestand."* De meldingen noemen de plek en de toegestane waarden, zodat de AI weet wat er moet veranderen.
+
+6. **Kijk de vragen na.** Sla op zonder te publiceren, open elk leerdoel en loop de vragen na bij **Proberen**. Publiceer daarna.
+
+</Steps>
+
+<Aside type="caution" title="Kijk altijd zelf na">
+De app controleert of het bestand de goede vorm heeft, niet of de antwoorden kloppen. Een AI kan een rekenfout maken, een
+verkeerde hoofdstad noemen of een coördinaat in het verkeerde land zetten. Jij bent de maker: kijk elke vraag na voordat je
+kind ermee oefent.
+</Aside>
+
+## Tips voor een goed resultaat
+
+- **Noem de groep en het niveau** van je kind. *"Groep 4, kan nog niet goed lezen"* geeft kortere zinnen.
+- **Geef de woorden of de stof** als je die hebt: de woordenlijst van deze week, de bladzijde uit het werkboek in je eigen
+  woorden. Neem geen teksten over die je niet mag delen.
+- **Vraag om foute keuzes die kinderen echt maken.** *"Gebruik als foute keuzes de fouten die kinderen vaak maken, zoals 3 + 4
+  in plaats van 3 x 4."*
+- **Vraag om een "Let op"-tekst** bij die fouten. Je kind krijgt dan uitleg die precies bij zijn fout past.
+- **Plaatjes laat je weg.** Een AI maakt geen betrouwbare plaatjes. Gebruik liever een
+  [weergave](/eigen-lesstof/formaat/weergaven/): een tabel, grafiek, klok of kaart tekent de app zelf.
+- **Koppelen aan de leerlijn** kan met het bestand [leerlijncodes.csv](/eigen-lesstof/instructie/leerlijncodes.csv). Geef het
+  aan je AI-hulp als je wilt dat je leerdoel aansluit op een leerdoel uit de leerlijn. Het is niet verplicht.
+
+## Werkt je AI-hulp met JSON Schema?
+
+Sommige AI-tools en programmeeromgevingen kunnen een antwoord afdwingen volgens een JSON Schema. Gebruik dan
+[nano-pakket.schema.json](/eigen-lesstof/schema/nano-pakket.schema.json). Zie [JSON Schema](/eigen-lesstof/formaat/schema/).

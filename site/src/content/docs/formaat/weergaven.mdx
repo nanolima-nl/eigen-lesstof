@@ -1,0 +1,108 @@
+---
+title: Weergaven
+description: Tabellen, grafieken, een klok, een hoek of een landkaart boven een vraag. De app tekent ze zelf uit de getallen in je pakket.
+---
+
+Een vraag kan één `weergave` hebben: iets wat boven de vraag staat. Je geeft alleen de getallen of de tekst; de app tekent het
+plaatje zelf, scherp op elk scherm. Weergaven kunnen bij alle oefenvormen met eigen vragen, behalve `kaart-aanwijzen` en
+leesteksten. Je maakt ze in een [pakketbestand](/eigen-lesstof/maken-als-bestand/), niet in de wizard.
+
+| `soort` | Velden | Grens |
+|---|---|---|
+| `tekst` | `tekst`: een zin of som | Hoogstens 500 tekens |
+| `afbeelding` | `afbeelding`: `"Beeldbank/naam"` | Uit een [beeldbank](/eigen-lesstof/formaat/beeldbanken/) in het bestand |
+| `tabel` | `kop` (optioneel), `rijen` | Elke rij even lang, geen `;` of `\|` in een cel |
+| `staafdiagram` | `staven`, optioneel `asBegin` | Hoogstens 12 staven |
+| `lijngrafiek` | `punten`, bij meer lijnen ook `lijnen`, optioneel `asBegin` | Hoogstens 12 punten |
+| `cirkeldiagram` | `delen` | Waarden boven 0 |
+| `vormen` | `vormen` | `driehoek`, `vierkant`, `rechthoek`, `cirkel`, `vijfhoek`, `zeshoek`, `ster`, `ruit` |
+| `tienveld` | `aantal` | 0 tot en met 100 |
+| `turven` | `aantal` | 1 tot en met 60 |
+| `klok` | `tijd`: `"2:15"` | Uren 0 tot en met 23 |
+| `hoek` | `graden`, optioneel `gradenboog`, `vanaf` of `draaiing` | 1 tot en met 359; met gradenboog tot en met 180 |
+| `kaart` | `ondergrond`, `markeer` | Zie [Kaarten](/eigen-lesstof/formaat/kaarten/) |
+
+## Voorbeelden
+
+Tekst:
+
+```json def=weergave
+{ "soort": "tekst", "tekst": "8 + 7" }
+```
+
+Tabel:
+
+```json def=weergave
+{ "soort": "tabel", "kop": ["Dag", "Fietsers"], "rijen": [["maandag", "3"], ["dinsdag", "5"], ["woensdag", "8"]] }
+```
+
+Staafdiagram. Met `asBegin` begint de as niet bij 0:
+
+```json def=weergave
+{ "soort": "staafdiagram", "staven": [{ "naam": "maandag", "waarde": 4 }, { "naam": "dinsdag", "waarde": 2 }, { "naam": "woensdag", "waarde": 7 }] }
+```
+
+Lijngrafiek met één lijn:
+
+```json def=weergave
+{ "soort": "lijngrafiek", "punten": [{ "naam": "mei", "waarde": 17 }, { "naam": "juni", "waarde": 20 }, { "naam": "juli", "waarde": 23 }], "asBegin": 10 }
+```
+
+Lijngrafiek met twee lijnen: elk punt heeft dan `waarden`, één per lijn:
+
+```json def=weergave
+{
+  "soort": "lijngrafiek",
+  "lijnen": ["groep 5", "groep 6"],
+  "punten": [{ "naam": "jan", "waarden": [12, 10] }, { "naam": "feb", "waarden": [14, 15] }, { "naam": "mrt", "waarden": [13, 18] }]
+}
+```
+
+Cirkeldiagram:
+
+```json def=weergave
+{ "soort": "cirkeldiagram", "delen": [{ "naam": "rood", "waarde": 6 }, { "naam": "blauw", "waarde": 11 }, { "naam": "groen", "waarde": 7 }] }
+```
+
+Vormen, tienveld en turven:
+
+```json def=weergave
+{ "soort": "vormen", "vormen": ["driehoek", "vierkant", "cirkel", "ruit"] }
+```
+
+```json def=weergave
+{ "soort": "tienveld", "aantal": 13 }
+```
+
+```json def=weergave
+{ "soort": "turven", "aantal": 8 }
+```
+
+Klok:
+
+```json def=weergave
+{ "soort": "klok", "tijd": "2:15" }
+```
+
+Hoek met een gradenboog, gemeten vanaf rechts. Zonder gradenboog kun je de hoek met `draaiing` een andere stand geven:
+
+```json def=weergave
+{ "soort": "hoek", "graden": 60, "gradenboog": true, "vanaf": "rechts" }
+```
+
+Kaart met een gekleurd land:
+
+```json def=weergave
+{ "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 46.8, "lon": 8.2 }] }
+```
+
+## In een vraag
+
+```json def=vraag-meerkeuze
+{
+  "vraag": "Op welke dag regende het het meest?",
+  "antwoord": "woensdag",
+  "keuzes": ["maandag", "dinsdag", "woensdag"],
+  "weergave": { "soort": "staafdiagram", "staven": [{ "naam": "maandag", "waarde": 4 }, { "naam": "dinsdag", "waarde": 2 }, { "naam": "woensdag", "waarde": 7 }] }
+}
+```

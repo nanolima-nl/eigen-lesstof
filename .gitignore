@@ -1,0 +1,7 @@
+node_modules/
+site/dist/
+site/.astro/
+# Wordt bij het bouwen gekopieerd uit de mappen hierboven.
+site/public/schema/
+site/public/voorbeelden/
+site/public/instructie/

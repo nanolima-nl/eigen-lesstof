@@ -1,0 +1,38 @@
+---
+title: Uitleg vooraf
+description: Uitleg-kaarten die een kind ziet voordat het aan een eigen leerdoel begint - een regel, een voorbeeld met stappen en een proefvraag.
+---
+
+Een leerdoel kan een korte uitleg hebben: hoogstens 8 kaarten die het kind ziet voordat het begint. De app leest de tekst voor.
+Een leerdoel heeft één uitleg. Je maakt die in een [pakketbestand](/eigen-lesstof/maken-als-bestand/).
+
+```json def=uitleg
+{
+  "kaarten": [
+    { "soort": "regel", "tekst": "Aan het eind van een woord hoor je altijd een t. Maak het woord langer om te horen of het een d of een t is." },
+    { "soort": "voorbeeld", "tekst": "hond of hont?", "stappen": ["Maak het woord langer: honden.", "Je hoort een d.", "Dus schrijf je hond."] },
+    {
+      "soort": "proberen",
+      "vraag": "Hoe schrijf je het?",
+      "oefenvorm": "meerkeuze",
+      "antwoord": "brood",
+      "keuzes": ["brood", "broot"],
+      "uitleg": "Langer: broden. Je hoort een d."
+    }
+  ]
+}
+```
+
+Het veld heet `uitleg` en staat bij het leerdoel: `"uitleg": { "kaarten": [ … ] }`.
+
+| `soort` | Velden | Wat het kind ziet |
+|---|---|---|
+| `regel` | `tekst` | De regel, kort en in kindertaal |
+| `voorbeeld` | `tekst`, optioneel `stappen` | Een voorbeeld, stap voor stap uitgewerkt |
+| `proberen` | `vraag`, `oefenvorm`, `antwoord`, bij meerkeuze `keuzes`, optioneel `uitleg` en `weergave` | Eén vraag om het zelf te proberen. Telt niet mee |
+
+Bij `proberen` is de `oefenvorm` `meerkeuze`, `getal` of `invullen`. Bij `getal` is het antwoord een getal. Een weergave mag,
+maar geen plaatje uit een beeldbank.
+
+Een goede uitleg is kort: een regel, een of twee voorbeelden en een proefvraag. De rest leert het kind tijdens het oefenen, met
+hints en uitleg na een fout.

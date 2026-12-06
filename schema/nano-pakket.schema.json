@@ -1,0 +1,2547 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "title": "nano-pakket, versie 1",
+  "description": "Een module met eigen lesstof voor Stofferblik in één bestand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formaat",
+    "versie",
+    "naam",
+    "leerdoelen"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Mag, voor editors; de import negeert het."
+    },
+    "formaat": {
+      "const": "nano-pakket"
+    },
+    "versie": {
+      "const": 1
+    },
+    "naam": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "Naam van de module. Bestaat ze al bij de eigenaar, dan wordt ze bijgewerkt."
+    },
+    "beschrijving": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Korte tekst voor wie de module ontvangt."
+    },
+    "bron": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Waar de inhoud vandaan komt."
+    },
+    "indelingen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/indeling"
+      }
+    },
+    "woordenlijsten": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/woordenlijst"
+      }
+    },
+    "beeldbanken": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beeldbank"
+      }
+    },
+    "leerdoelen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/leerdoel"
+      },
+      "minItems": 1
+    },
+    "toetsen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/toets"
+      }
+    }
+  },
+  "$defs": {
+    "indeling": {
+      "description": "Een categorie-indeling, bijvoorbeeld voor spelling.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "categorieen"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Uniek in de module."
+        },
+        "bron": {
+          "type": "string",
+          "description": "Waar de indeling vandaan komt."
+        },
+        "categorieen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/categorie"
+          },
+          "minItems": 1,
+          "description": "De categorieën."
+        }
+      }
+    },
+    "categorie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "naam"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Uniek in de indeling."
+        },
+        "naam": {
+          "type": "string"
+        },
+        "regel": {
+          "type": "string",
+          "description": "De regel zoals de klas die zegt."
+        },
+        "nummer": {
+          "type": "integer",
+          "description": "Het nummer dat kinderen kennen."
+        },
+        "hoortBij": {
+          "type": "string",
+          "description": "Code van de hoofdcategorie; het kind benoemt de hoofdcategorie."
+        },
+        "groep": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Groep van het eerste aanbod."
+        },
+        "maand": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Maand van het eerste aanbod."
+        }
+      }
+    },
+    "woordenlijst": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "indeling"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "description": "Uniek in de module."
+        },
+        "indeling": {
+          "type": "string",
+          "description": "De naam van een indeling uit dit bestand."
+        },
+        "groep": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "woorden": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/woord"
+          }
+        },
+        "werkwoorden": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/werkwoord"
+          }
+        },
+        "zinnen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Zinnen voor het zinnendictee."
+        }
+      }
+    },
+    "woord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "woord"
+      ],
+      "properties": {
+        "woord": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Staat maar één keer in de lijst."
+        },
+        "categoriecodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dictee": {
+          "type": "boolean",
+          "description": "Het woord komt in het dictee."
+        },
+        "zin": {
+          "type": "string",
+          "description": "Een zin met het woord, voor het dictee."
+        },
+        "delen": {
+          "type": "string",
+          "description": "Met streepjes, bijvoorbeeld zak-lamp."
+        },
+        "klankgroepen": {
+          "type": "string",
+          "description": "Met streepjes, bijvoorbeeld zak-lamp."
+        },
+        "opmerking": {
+          "type": "string",
+          "description": "Voor de maker; het kind ziet dit niet."
+        }
+      }
+    },
+    "werkwoord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vormen"
+      ],
+      "properties": {
+        "vormen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Alleen het hele werkwoord, of alle vormen: [\"vinden\", \"vond\", \"gevonden\"]."
+        },
+        "soort": {
+          "type": "string",
+          "description": "Vrije tekst, bijvoorbeeld klankveranderend."
+        },
+        "dictee": {
+          "type": "boolean"
+        }
+      }
+    },
+    "beeldbank": {
+      "description": "Plaatjes die vragen gebruiken met \"afbeelding\": \"Beeldbank/naam\".",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "afbeeldingen"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "description": "Uniek in de module."
+        },
+        "afbeeldingen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/afbeelding"
+          },
+          "minItems": 1,
+          "maxItems": 500
+        }
+      }
+    },
+    "afbeelding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "altTekst",
+        "bestand"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "description": "Uniek in de beeldbank."
+        },
+        "altTekst": {
+          "type": "string",
+          "description": "Beschrijving voor een schermlezer."
+        },
+        "bestand": {
+          "type": "string",
+          "description": "Data-URI met SVG, PNG, JPG of WebP, hoogstens 500 KB.",
+          "pattern": "^data:image/(svg\\+xml|png|jpeg|webp)[;,]"
+        }
+      }
+    },
+    "leerdoel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "vak",
+        "niveaus"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Uniek in de module."
+        },
+        "vak": {
+          "enum": [
+            "aardrijkskunde",
+            "engels",
+            "geschiedenis",
+            "natuur_en_techniek",
+            "nederlands",
+            "rekenen_wiskunde",
+            "verkeer"
+          ],
+          "description": "Code van het vak."
+        },
+        "beschrijving": {
+          "type": "string",
+          "description": "Tekst voor de begeleider."
+        },
+        "leerlijnCode": {
+          "type": "string",
+          "description": "Het leerdoel uit de SLO-leerlijn waar dit bij past (lijst met leerlijncodes)."
+        },
+        "uitleg": {
+          "$ref": "#/$defs/uitleg"
+        },
+        "allesOefenen": {
+          "type": "boolean",
+          "description": "Standaard aan: kinderen kunnen alles blijven oefenen, ook als het leerdoel behaald is."
+        },
+        "niveaus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/niveau"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Niveau 1 (Begrijpen), 2 (Zelfstandig) en 3 (Toepassen); elk hoogstens één keer."
+        }
+      }
+    },
+    "niveau": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "niveau",
+        "oefenvorm"
+      ],
+      "properties": {
+        "niveau": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "1 Begrijpen, 2 Zelfstandig, 3 Toepassen."
+        },
+        "oefenvorm": {
+          "enum": [
+            "meerkeuze",
+            "meerdere-goed",
+            "juist-onjuist",
+            "invullen",
+            "getal",
+            "koppelen",
+            "volgorde",
+            "woorden-aanwijzen",
+            "getallenlijn",
+            "klok-zetten",
+            "kaart-aanwijzen",
+            "woordenlijst-herkennen",
+            "woordenlijst-categorie",
+            "woordenlijst-dictee",
+            "woordenlijst-dictee-categorieen",
+            "woordenlijst-zinnen",
+            "woordenlijst-werkwoorden"
+          ]
+        },
+        "beschrijving": {
+          "type": "string",
+          "description": "Tekst voor de begeleider."
+        },
+        "volledigKennen": {
+          "type": "boolean",
+          "description": "Het kind moet elke vraag kennen. Niet bij een woordenlijst."
+        },
+        "hoofdlettergevoelig": {
+          "type": "boolean",
+          "description": "Alleen bij invullen."
+        },
+        "voorlezen": {
+          "type": "boolean",
+          "description": "Standaard aan."
+        },
+        "tweedePoging": {
+          "type": "boolean",
+          "description": "Standaard aan."
+        },
+        "goedTekst": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Eigen tekst na een goed antwoord."
+        },
+        "foutTekst": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Eigen tekst na het definitieve foute antwoord."
+        },
+        "woordenlijst": {
+          "type": "string",
+          "description": "Bij een woordenlijst: de naam van een lijst uit dit bestand."
+        },
+        "categoriecodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bij een woordenlijst: de categorieën die dit niveau oefent; leeg is alle woorden."
+        },
+        "kentTotEnMet": {
+          "type": "string",
+          "description": "Bij een woordenlijst: de laatste categorie die het kind al kent."
+        },
+        "vragen": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "description": "Minstens 5 om te kunnen publiceren."
+        },
+        "leesteksten": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leestekst"
+          },
+          "minItems": 1,
+          "description": "Alleen bij meerkeuze, in plaats van vragen."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "meerkeuze"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-meerkeuze"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              },
+              {
+                "required": [
+                  "leesteksten"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "meerdere-goed"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-meerdere-goed"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "juist-onjuist"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-juist-onjuist"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "invullen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-invullen"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "getal"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-getal"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "koppelen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-koppelen"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "volgorde"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-volgorde"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woorden-aanwijzen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-woorden-aanwijzen"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "getallenlijn"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-getallenlijn"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "klok-zetten"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-klok-zetten"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "kaart-aanwijzen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vragen": {
+                "items": {
+                  "$ref": "#/$defs/vraag-kaart-aanwijzen"
+                }
+              },
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "kentTotEnMet": false,
+              "leesteksten": false,
+              "hoofdlettergevoelig": false
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "vragen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-herkennen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-categorie"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-dictee"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-dictee-categorieen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-zinnen"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oefenvorm": {
+                "const": "woordenlijst-werkwoorden"
+              }
+            },
+            "required": [
+              "oefenvorm"
+            ]
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "vragen": false,
+              "leesteksten": false,
+              "goedTekst": false,
+              "foutTekst": false,
+              "volledigKennen": false
+            }
+          }
+        }
+      ]
+    },
+    "leestekst": {
+      "description": "Meerdere vragen bij één tekst.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tekst",
+        "vragen"
+      ],
+      "properties": {
+        "tekst": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "vragen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vraag-leestekst"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "uitleg": {
+      "description": "Kaarten die het kind ziet voordat het aan het leerdoel begint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kaarten"
+      ],
+      "properties": {
+        "kaarten": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uitlegkaart"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      }
+    },
+    "uitlegkaart": {
+      "type": "object",
+      "required": [
+        "soort"
+      ],
+      "properties": {
+        "soort": {
+          "enum": [
+            "regel",
+            "voorbeeld",
+            "proberen"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "description": "Een regel.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "tekst"
+          ],
+          "properties": {
+            "soort": {
+              "const": "regel"
+            },
+            "tekst": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        {
+          "description": "Een voorbeeld met stappen.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "tekst"
+          ],
+          "properties": {
+            "soort": {
+              "const": "voorbeeld"
+            },
+            "tekst": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "stappen": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        {
+          "description": "Zelf proberen: één vraag, zonder plaatje.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "vraag",
+            "oefenvorm",
+            "antwoord"
+          ],
+          "properties": {
+            "soort": {
+              "const": "proberen"
+            },
+            "vraag": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "oefenvorm": {
+              "enum": [
+                "meerkeuze",
+                "getal",
+                "invullen"
+              ]
+            },
+            "antwoord": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Bij getal een getal, anders tekst."
+            },
+            "keuzes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "description": "Alleen bij meerkeuze, met het antwoord erin."
+            },
+            "uitleg": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "weergave": {
+              "$ref": "#/$defs/weergave"
+            }
+          }
+        }
+      ]
+    },
+    "weergave": {
+      "description": "Wat er boven de vraag staat; de app tekent het.",
+      "type": "object",
+      "required": [
+        "soort"
+      ],
+      "properties": {
+        "soort": {
+          "enum": [
+            "tekst",
+            "afbeelding",
+            "tabel",
+            "staafdiagram",
+            "lijngrafiek",
+            "cirkeldiagram",
+            "vormen",
+            "tienveld",
+            "turven",
+            "klok",
+            "hoek",
+            "kaart"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "tekst"
+          ],
+          "properties": {
+            "tekst": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "Een zin of som bij de vraag."
+            },
+            "soort": {
+              "const": "tekst"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "afbeelding"
+          ],
+          "properties": {
+            "afbeelding": {
+              "type": "string",
+              "description": "\"Beeldbank/naam\", uit een beeldbank in dit bestand."
+            },
+            "soort": {
+              "const": "afbeelding"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "rijen"
+          ],
+          "properties": {
+            "kop": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rijen": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "minItems": 1,
+              "description": "Elke rij even lang; geen ; of | in een cel."
+            },
+            "soort": {
+              "const": "tabel"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "staven"
+          ],
+          "properties": {
+            "staven": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "naam",
+                  "waarde"
+                ],
+                "properties": {
+                  "naam": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "waarde": {
+                    "type": "number"
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "asBegin": {
+              "type": "number"
+            },
+            "soort": {
+              "const": "staafdiagram"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "punten"
+          ],
+          "properties": {
+            "lijnen": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Namen van de lijnen, bij meer dan één lijn."
+            },
+            "punten": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1,
+              "maxItems": 12,
+              "description": "Eén lijn: { naam, waarde }. Meerdere lijnen: { naam, waarden }."
+            },
+            "asBegin": {
+              "type": "number"
+            },
+            "soort": {
+              "const": "lijngrafiek"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "delen"
+          ],
+          "properties": {
+            "delen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "naam",
+                  "waarde"
+                ],
+                "properties": {
+                  "naam": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "waarde": {
+                    "type": "number"
+                  }
+                }
+              },
+              "minItems": 1,
+              "description": "Waarden boven 0."
+            },
+            "soort": {
+              "const": "cirkeldiagram"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "vormen"
+          ],
+          "properties": {
+            "vormen": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "driehoek",
+                  "vierkant",
+                  "rechthoek",
+                  "cirkel",
+                  "vijfhoek",
+                  "zeshoek",
+                  "ster",
+                  "ruit"
+                ]
+              },
+              "minItems": 1
+            },
+            "soort": {
+              "const": "vormen"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "aantal"
+          ],
+          "properties": {
+            "aantal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "soort": {
+              "const": "tienveld"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "aantal"
+          ],
+          "properties": {
+            "aantal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "soort": {
+              "const": "turven"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "tijd"
+          ],
+          "properties": {
+            "tijd": {
+              "type": "string",
+              "pattern": "^([01]?\\d|2[0-3]):[0-5]\\d$",
+              "description": "Bijvoorbeeld 3:30."
+            },
+            "soort": {
+              "const": "klok"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "graden"
+          ],
+          "properties": {
+            "graden": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 359,
+              "description": "1 tot en met 359; met gradenboog tot en met 180."
+            },
+            "gradenboog": {
+              "type": "boolean"
+            },
+            "vanaf": {
+              "enum": [
+                "rechts",
+                "links"
+              ],
+              "description": "Bij een gradenboog."
+            },
+            "draaiing": {
+              "type": "number",
+              "description": "Zonder gradenboog."
+            },
+            "soort": {
+              "const": "hoek"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "ondergrond",
+            "markeer"
+          ],
+          "properties": {
+            "ondergrond": {
+              "enum": [
+                "wereld",
+                "afrika",
+                "azie",
+                "europa",
+                "noord-amerika",
+                "oceanie",
+                "zuid-amerika",
+                "benelux",
+                "britse-eilanden",
+                "middellandse-zee",
+                "midden-amerika-caribisch",
+                "midden-oosten",
+                "scandinavie",
+                "AF",
+                "AL",
+                "DZ",
+                "AS",
+                "VI",
+                "AD",
+                "AO",
+                "AI",
+                "AQ",
+                "AG",
+                "AR",
+                "AM",
+                "AW",
+                "AU",
+                "AZ",
+                "BS",
+                "BH",
+                "BD",
+                "BB",
+                "BE",
+                "BZ",
+                "BJ",
+                "BM",
+                "BT",
+                "BO",
+                "BA",
+                "BW",
+                "BR",
+                "IO",
+                "VG",
+                "BN",
+                "BG",
+                "BF",
+                "BI",
+                "KH",
+                "CA",
+                "CF",
+                "CL",
+                "CO",
+                "KM",
+                "CG",
+                "CD",
+                "CK",
+                "CR",
+                "CU",
+                "CW",
+                "CY",
+                "DK",
+                "DJ",
+                "DM",
+                "DO",
+                "DE",
+                "EC",
+                "EG",
+                "SV",
+                "GQ",
+                "ER",
+                "EE",
+                "ET",
+                "FO",
+                "FK",
+                "FJ",
+                "PH",
+                "FI",
+                "FR",
+                "PF",
+                "TF",
+                "GA",
+                "GM",
+                "GE",
+                "GH",
+                "GI",
+                "GD",
+                "GR",
+                "GL",
+                "GU",
+                "GT",
+                "GG",
+                "GN",
+                "GW",
+                "GY",
+                "HT",
+                "HM",
+                "HN",
+                "HU",
+                "HK",
+                "IS",
+                "IE",
+                "IN",
+                "ID",
+                "IQ",
+                "IR",
+                "IL",
+                "IT",
+                "CI",
+                "JM",
+                "JP",
+                "YE",
+                "JE",
+                "JO",
+                "KY",
+                "CV",
+                "CM",
+                "KZ",
+                "KE",
+                "KG",
+                "KI",
+                "UM",
+                "KW",
+                "XK",
+                "HR",
+                "LA",
+                "LS",
+                "LV",
+                "LB",
+                "LR",
+                "LY",
+                "LI",
+                "LT",
+                "LU",
+                "MO",
+                "MG",
+                "MW",
+                "MV",
+                "MY",
+                "ML",
+                "MT",
+                "IM",
+                "MA",
+                "MH",
+                "MR",
+                "MU",
+                "MX",
+                "FM",
+                "MD",
+                "MC",
+                "MN",
+                "ME",
+                "MS",
+                "MZ",
+                "MM",
+                "NA",
+                "NR",
+                "NL",
+                "NP",
+                "NI",
+                "NC",
+                "NZ",
+                "NE",
+                "NG",
+                "NU",
+                "KP",
+                "MK",
+                "MP",
+                "NO",
+                "NF",
+                "UG",
+                "UA",
+                "UZ",
+                "OM",
+                "TL",
+                "AT",
+                "PK",
+                "PW",
+                "PS",
+                "PA",
+                "PG",
+                "PY",
+                "PE",
+                "PN",
+                "PL",
+                "PT",
+                "PR",
+                "QA",
+                "RO",
+                "RU",
+                "RW",
+                "KN",
+                "LC",
+                "VC",
+                "BL",
+                "PM",
+                "SB",
+                "WS",
+                "SM",
+                "ST",
+                "SA",
+                "SN",
+                "RS",
+                "SC",
+                "SL",
+                "SG",
+                "SX",
+                "SH",
+                "MF",
+                "SI",
+                "SK",
+                "SD",
+                "SO",
+                "ES",
+                "LK",
+                "SR",
+                "SZ",
+                "SY",
+                "TJ",
+                "TW",
+                "TZ",
+                "TH",
+                "TG",
+                "TO",
+                "TT",
+                "TD",
+                "CZ",
+                "TN",
+                "TR",
+                "TM",
+                "TC",
+                "TV",
+                "UY",
+                "VU",
+                "VA",
+                "VE",
+                "GB",
+                "AE",
+                "US",
+                "VN",
+                "CN",
+                "WF",
+                "BY",
+                "ZM",
+                "ZW",
+                "ZA",
+                "GS",
+                "KR",
+                "SS",
+                "SE",
+                "CH",
+                "AX"
+              ],
+              "description": "Een ondergrond uit de app."
+            },
+            "markeer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/markering"
+              },
+              "minItems": 1
+            },
+            "soort": {
+              "const": "kaart"
+            }
+          }
+        }
+      ]
+    },
+    "markering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "soort",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "soort": {
+          "enum": [
+            "plaats",
+            "land",
+            "provincie",
+            "meer",
+            "zee",
+            "rivier"
+          ],
+          "description": "plaats is een stip; de andere kleuren het object op de coördinaat."
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Breedtegraad."
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Lengtegraad."
+        }
+      }
+    },
+    "stip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "description": "Gaat niet mee naar de app; het antwoord noemt deze naam."
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "letOp": {
+      "description": "Een eigen tekst als het kind dit foute antwoord geeft.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "antwoord",
+        "tekst"
+      ],
+      "properties": {
+        "antwoord": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "tekst": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "paar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "links",
+        "rechts"
+      ],
+      "properties": {
+        "links": {
+          "type": "string"
+        },
+        "rechts": {
+          "type": "string"
+        }
+      }
+    },
+    "toets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam",
+        "soort"
+      ],
+      "properties": {
+        "naam": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Uniek in de module."
+        },
+        "soort": {
+          "enum": [
+            "leerdoelen",
+            "woordenlijst"
+          ]
+        },
+        "vak": {
+          "enum": [
+            "aardrijkskunde",
+            "engels",
+            "geschiedenis",
+            "natuur_en_techniek",
+            "nederlands",
+            "rekenen_wiskunde",
+            "verkeer"
+          ]
+        },
+        "tijdMinuten": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 120,
+          "description": "Standaard 30."
+        },
+        "voldoendePercentage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Standaard 80."
+        },
+        "doorElkaar": {
+          "type": "boolean",
+          "description": "Bij leerdoelen."
+        },
+        "maaktBeheerst": {
+          "type": "boolean",
+          "description": "Bij leerdoelen: een voldoende maakt het leerdoel beheerst."
+        },
+        "onderdelen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/onderdeel"
+          },
+          "minItems": 1,
+          "description": "Bij leerdoelen, in toetsvolgorde."
+        },
+        "woordenlijst": {
+          "type": "string",
+          "description": "Bij een woordenlijst: de naam van een lijst uit dit bestand."
+        },
+        "categoriecodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Wat getoetst wordt."
+        },
+        "nieuweCategoriecodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ongeveer de helft van de vragen."
+        },
+        "dicteeVragen": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Standaard 20."
+        },
+        "categorieVragen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Standaard 10."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "soort": {
+                "const": "leerdoelen"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "onderdelen"
+            ],
+            "properties": {
+              "woordenlijst": false,
+              "categoriecodes": false,
+              "nieuweCategoriecodes": false,
+              "dicteeVragen": false,
+              "categorieVragen": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "soort": {
+                "const": "woordenlijst"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "woordenlijst"
+            ],
+            "properties": {
+              "onderdelen": false,
+              "doorElkaar": false,
+              "maaktBeheerst": false
+            }
+          }
+        }
+      ]
+    },
+    "onderdeel": {
+      "description": "Een leerdoel uit dit bestand (leerdoel) of uit de leerlijn (leerlijnCode).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naam"
+      ],
+      "properties": {
+        "leerdoel": {
+          "type": "string",
+          "description": "De naam van een leerdoel uit dit bestand."
+        },
+        "leerlijnCode": {
+          "type": "string",
+          "description": "Code van een leerdoel uit de leerlijn."
+        },
+        "naam": {
+          "type": "string",
+          "description": "Uniek in de toets."
+        },
+        "niveau": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "aantal": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Weggelaten: alle vragen."
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "leerdoel"
+          ]
+        },
+        {
+          "required": [
+            "leerlijnCode"
+          ]
+        }
+      ]
+    },
+    "vraag-meerkeuze": {
+      "description": "Een vraag met oefenvorm meerkeuze: Eén goed antwoord uit een paar keuzes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord",
+        "keuzes"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoord": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Goed antwoord"
+        },
+        "keuzes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "minItems": 2,
+          "description": "Keuzes (met het goede antwoord)"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        },
+        "letOp": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/letOp"
+          },
+          "description": "Alleen bij meerkeuze, getal en invullen."
+        },
+        "vasteVolgorde": {
+          "type": "boolean",
+          "description": "De keuzes staan in deze volgorde en worden niet geschud."
+        }
+      }
+    },
+    "vraag-meerdere-goed": {
+      "description": "Een vraag met oefenvorm meerdere-goed: Het kind kiest alle goede antwoorden.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoorden",
+        "keuzes"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoorden": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "minItems": 1,
+          "description": "Goede antwoorden"
+        },
+        "keuzes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "minItems": 2,
+          "description": "Keuzes (met de goede antwoorden)"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-juist-onjuist": {
+      "description": "Een vraag met oefenvorm juist-onjuist: Een bewering die juist of onjuist is.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Bewering"
+        },
+        "antwoord": {
+          "enum": [
+            "Juist",
+            "Onjuist"
+          ],
+          "description": "Antwoord"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-invullen": {
+      "description": "Een vraag met oefenvorm invullen: Het kind typt het antwoord.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoord": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Goed antwoord"
+        },
+        "ookGoed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": "Andere schrijfwijzen die ook goed zijn."
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        },
+        "letOp": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/letOp"
+          },
+          "description": "Alleen bij meerkeuze, getal en invullen."
+        }
+      }
+    },
+    "vraag-getal": {
+      "description": "Een vraag met oefenvorm getal: Het kind vult een getal in.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoord": {
+          "type": "number",
+          "description": "Goed antwoord"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        },
+        "letOp": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/letOp"
+          },
+          "description": "Alleen bij meerkeuze, getal en invullen."
+        }
+      }
+    },
+    "vraag-koppelen": {
+      "description": "Een vraag met oefenvorm koppelen: Het kind koppelt elk woord links aan het goede woord rechts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "paren"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "paren": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paar"
+          },
+          "minItems": 2,
+          "description": "Bijvoorbeeld: hond = dog"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-volgorde": {
+      "description": "Een vraag met oefenvorm volgorde: Het kind zet de onderdelen in de goede volgorde.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "volgorde"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "volgorde": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "minItems": 2,
+          "description": "Onderdelen in de goede volgorde"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-woorden-aanwijzen": {
+      "description": "Een vraag met oefenvorm woorden-aanwijzen: Het kind tikt de goede woorden in een zin aan.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "tekst"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "tekst": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Zet de goede woorden tussen haken: [Morgen] gaat opa naar het strand."
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-getallenlijn": {
+      "description": "Een vraag met oefenvorm getallenlijn: Het kind kiest een punt op de getallenlijn.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "van",
+        "tot",
+        "stap",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "van": {
+          "type": "number",
+          "description": "Van"
+        },
+        "tot": {
+          "type": "number",
+          "description": "Tot"
+        },
+        "stap": {
+          "type": "number",
+          "description": "Stap"
+        },
+        "getalElke": {
+          "type": "number",
+          "description": "Laat leeg om bij elk punt een getal te zetten."
+        },
+        "antwoord": {
+          "type": "number",
+          "description": "Goed antwoord"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-klok-zetten": {
+      "description": "Een vraag met oefenvorm klok-zetten: Het kind zet de wijzers op de goede tijd.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoord": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Bijvoorbeeld 3:30; uren 1 tot en met 12."
+        },
+        "begintijd": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Waar de klok begint, bijvoorbeeld 12:00."
+        },
+        "minutenstap": {
+          "type": "number",
+          "description": "Hoeveel minuten een draai is; standaard 30."
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "weergave": {
+          "$ref": "#/$defs/weergave"
+        }
+      }
+    },
+    "vraag-kaart-aanwijzen": {
+      "description": "Een vraag met oefenvorm kaart-aanwijzen: Het kind tikt de goede stip op de kaart aan.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "ondergrond",
+        "stippen",
+        "antwoord"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "ondergrond": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Bijvoorbeeld europa, benelux of een landcode zoals FR."
+        },
+        "stippen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stip"
+          },
+          "minItems": 2,
+          "description": "Minstens 2 stippen."
+        },
+        "antwoord": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "De naam van de goede stip."
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        }
+      }
+    },
+    "vraag-leestekst": {
+      "description": "Een vraag bij een leestekst (meerkeuze); de tekst staat bij de leestekst.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vraag",
+        "antwoord",
+        "keuzes"
+      ],
+      "properties": {
+        "vraag": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Vraag"
+        },
+        "antwoord": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Goed antwoord"
+        },
+        "keuzes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "minItems": 2,
+          "description": "Keuzes (met het goede antwoord)"
+        },
+        "uitleg": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Uitleg bij een fout antwoord"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 3,
+          "description": "Hoogstens 3; het kind krijgt ze een voor een."
+        },
+        "letOp": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/letOp"
+          },
+          "description": "Alleen bij meerkeuze, getal en invullen."
+        },
+        "vasteVolgorde": {
+          "type": "boolean",
+          "description": "De keuzes staan in deze volgorde en worden niet geschud."
+        }
+      }
+    }
+  }
+}

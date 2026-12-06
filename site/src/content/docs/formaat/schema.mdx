@@ -1,0 +1,62 @@
+---
+title: JSON Schema
+description: Het JSON Schema van het nano-pakket, voor editors als Visual Studio Code, voor validatie in scripts en voor AI-tools met gestructureerde uitvoer.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Het formaat heeft een [JSON Schema](https://json-schema.org/) (draft 2020-12):
+
+**[nano-pakket.schema.json](/eigen-lesstof/schema/nano-pakket.schema.json)**
+
+Het schema wordt gemaakt uit de code van de app. De velden per oefenvorm, de weergaven, de vakken en de ondergronden lopen dus
+gelijk met wat de import accepteert. Het schema controleert de **vorm**, net als de eerste stap van de import. Of een antwoord in
+de keuzes staat, of een coördinaat op de kaart ligt en of een verwijzing naar een woordenlijst klopt, controleert alleen de import.
+
+## In je editor
+
+Zet bovenaan je pakket:
+
+```json
+"$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json"
+```
+
+Visual Studio Code en andere editors met JSON Schema geven dan uitleg bij elk veld, vullen vaste waarden aan (`meerkeuze`,
+`rekenen_wiskunde`, `europa`) en onderstrepen fouten terwijl je typt. De import van de app negeert `$schema`.
+
+## In een script
+
+Met Node.js en [Ajv](https://ajv.js.org/):
+
+```js
+import Ajv from 'ajv/dist/2020.js';
+import { readFileSync } from 'node:fs';
+
+const schema = await (await fetch('https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json')).json();
+const validate = new Ajv({ allErrors: true, strict: false }).compile(schema);
+const pakket = JSON.parse(readFileSync('mijn-module.json', 'utf8'));
+console.log(validate(pakket) ? 'Klopt' : validate.errors);
+```
+
+Met Python en [jsonschema](https://pypi.org/project/jsonschema/):
+
+```python
+import json, urllib.request
+from jsonschema import Draft202012Validator
+
+schema = json.load(urllib.request.urlopen('https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json'))
+pakket = json.load(open('mijn-module.json', encoding='utf-8'))
+for fout in Draft202012Validator(schema).iter_errors(pakket):
+    print(list(fout.path), fout.message)
+```
+
+## Voor AI-tools
+
+AI-tools die gestructureerde uitvoer ondersteunen, kunnen een antwoord laten maken dat aan een schema voldoet. Sommige tools
+ondersteunen niet alle onderdelen van JSON Schema (zoals `if`/`then` of `oneOf`); geef dan de
+[AI-instructie](/eigen-lesstof/maken-met-ai/) mee en controleer het resultaat met het schema of door het te importeren.
+
+<Aside type="note">
+Het schema hoort bij versie 1 van het formaat. Komen er vakken, ondergronden of oefenvormen bij, dan wordt het schema op
+dezelfde plek bijgewerkt.
+</Aside>

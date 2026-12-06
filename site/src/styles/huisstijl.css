@@ -1,0 +1,31 @@
+/* De kleuren en letters van stofferblik.nl. */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque';
+
+:root {
+    --sl-font: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+    --sl-color-accent-low: #1d2f55;
+    --sl-color-accent: #3d71cc;
+    --sl-color-accent-high: #c9dbfb;
+}
+
+:root[data-theme='light'] {
+    --sl-color-accent-low: #eaf1fd;
+    --sl-color-accent: #3d71cc;
+    --sl-color-accent-high: #1d4ed8;
+    --sl-color-bg: #fff;
+    --sl-color-bg-nav: #f5f6fa;
+    --sl-color-bg-sidebar: #f5f6fa;
+}
+
+h1, h2, h3, .site-title {
+    font-family: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+.site-title {
+    color: #1b1d33;
+}
+
+:root[data-theme='dark'] .site-title {
+    color: #eef1fb;
+}

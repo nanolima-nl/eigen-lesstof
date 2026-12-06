@@ -1,0 +1,417 @@
+code;naam;vak
+2A.01;letters en klanken koppelen;nederlands
+2A.02;eenvoudige woorden lezen;nederlands
+2A.03;klankzuivere woorden lezen;nederlands
+2A.04;woorden met medeklinkerclusters lezen;nederlands
+2A.05;tweelettergrepige woorden lezen;nederlands
+2A.06;meerlettergrepige woorden lezen;nederlands
+2A.07;veelvoorkomende woordpatronen lezen;nederlands
+2A.08;vloeiend lezen;nederlands
+2A.09;leestempo ontwikkelen;nederlands
+2A.10;leesfouten herkennen en herstellen;nederlands
+2A.11;woordbetekenis herkennen;nederlands
+2A.12;gesproken tekst begrijpen;nederlands
+2A.13;tegenovergestelde woorden herkennen;nederlands
+2A.14;expliciete informatie vinden;nederlands
+2A.15;synoniem herkennen;nederlands
+2A.16;vraag en antwoord koppelen;nederlands
+2A.17;onderwerp van een tekst bepalen;nederlands
+2A.18;tekstdoel herkennen;nederlands
+2A.19;woordbetekenis uit de zin afleiden;nederlands
+2A.20;chronologische volgorde herkennen;nederlands
+2A.21;tekstsoort herkennen;nederlands
+2A.22;woordrelaties herkennen;nederlands
+2A.23;verwijswoorden begrijpen;nederlands
+2A.24;oorzaak-gevolg herkennen;nederlands
+2A.25;leesstrategie kiezen;nederlands
+2A.26;hoofdgedachte herkennen;nederlands
+2A.27;hoofd- en bijzaken onderscheiden;nederlands
+2A.28;belangrijke informatie selecteren;nederlands
+2A.29;tegenstelling in een tekst herkennen;nederlands
+2A.30;vergelijking herkennen;nederlands
+2A.31;informatie uit tabel of afbeelding koppelen;nederlands
+2A.32;onbekende woorden in een tekst afleiden;nederlands
+2A.33;conclusie trekken;nederlands
+2A.34;tekstsoort gebruiken bij het lezen;nederlands
+2A.35;impliciete informatie afleiden;nederlands
+2A.36;reden-gevolg onderscheiden;nederlands
+2A.37;bedoeling van schrijver bepalen;nederlands
+2A.38;vaktaal begrijpen;nederlands
+2A.39;leesstrategie afstemmen op tekst en doel;nederlands
+2B.11;feit en mening onderscheiden;nederlands
+2B.12;overeenkomsten en verschillen tussen teksten benoemen;nederlands
+2B.13;tegenstrijdige informatie herkennen;nederlands
+2B.14;standpunt herkennen;nederlands
+2B.15;bruikbaarheid van een tekst beoordelen;nederlands
+2B.16;argument bij standpunt herkennen;nederlands
+2B.17;informatie uit meerdere tekstonderdelen combineren;nederlands
+2C.11;bron herkennen;nederlands
+2C.12;informatiebron kiezen;nederlands
+2C.13;zoekvraag formuleren;nederlands
+2C.14;zoekwoorden kiezen;nederlands
+2C.15;informatie in bron vinden;nederlands
+2C.16;betrouwbaarheid van bron verkennen;nederlands
+2C.17;informatie uit meerdere bronnen vergelijken;nederlands
+3A.01;woorden correct overschrijven;nederlands
+3A.12;korte boodschap schrijven;nederlands
+3A.13;zinnen verbinden;nederlands
+3A.14;beschrijving schrijven;nederlands
+3A.15;instructie schrijven;nederlands
+3A.16;teksten typen;nederlands
+3A.17;alinea herkennen;nederlands
+3A.18;alinea ordenen;nederlands
+3A.19;schrijfstrategie kiezen;nederlands
+3A.20;inleiding-midden-slot herkennen;nederlands
+3A.21;verwijswoorden correct gebruiken;nederlands
+3A.22;signaalwoorden gebruiken;nederlands
+3A.23;argument met reden formuleren;nederlands
+3A.24;tekst afstemmen op doel;nederlands
+3A.25;tekst verbeteren;nederlands
+3A.26;tekst afstemmen op lezer;nederlands
+3A.27;tekst samenhangend maken;nederlands
+3A.28;tekst herschrijven na feedback;nederlands
+3B.11;rijmen en spelen met klanken;nederlands
+3B.12;verhaalstructuur gebruiken;nederlands
+3B.13;een eigen gedicht schrijven;nederlands
+3B.14;creatief taalgebruik van anderen herkennen;nederlands
+3C.01;informatie noteren;nederlands
+3C.06;verslagstructuur gebruiken;nederlands
+3C.11;hoofd- en bijzaken noteren;nederlands
+3C.12;kennis ordenen in een schema;nederlands
+3C.13;samenvatten;nederlands
+5A.03;eigen taalgebruik controleren;nederlands
+5A.04;taalprobleem herkennen;nederlands
+5A.08;eigen tekst beoordelen met criteria;nederlands
+6A.01;zelfstandig naamwoord herkennen;nederlands
+6A.02;werkwoord herkennen;nederlands
+6A.03;bijvoeglijk naamwoord herkennen;nederlands
+6A.04;lidwoord herkennen;nederlands
+6A.05;voorzetsel herkennen;nederlands
+6A.06;voornaamwoord herkennen;nederlands
+6A.07;bijwoord herkennen;nederlands
+6A.08;voegwoord herkennen;nederlands
+6A.09;telwoord herkennen;nederlands
+6A.10;woordsoort in context bepalen;nederlands
+6A.11;samenstellingen begrijpen;nederlands
+6A.12;klemtoon en betekenis;nederlands
+6A.13;zin herkennen;nederlands
+6A.14;onderwerp vinden;nederlands
+6A.15;persoonsvorm vinden;nederlands
+6A.16;woordvolgorde en betekenis;nederlands
+6A.17;figuurlijk taalgebruik herkennen;nederlands
+6A.18;voor- en achtervoegsels begrijpen;nederlands
+6A.19;gezegde herkennen;nederlands
+6A.20;lijdend voorwerp herkennen;nederlands
+6A.21;meewerkend voorwerp herkennen;nederlands
+6A.22;bepaling herkennen;nederlands
+6A.23;hoofdzin en bijzin herkennen;nederlands
+6A.24;zinsdelen ordenen;nederlands
+6A.25;zinsbouw verbeteren;nederlands
+6B.11;klankzuivere woorden schrijven;nederlands
+6B.12;korte en lange klank herkennen;nederlands
+6B.13;verdubbelingsregel toepassen;nederlands
+6B.14;verenkeling toepassen;nederlands
+6B.15;hoofdletters toepassen;nederlands
+6B.16;correcte zin formuleren;nederlands
+6B.17;ng/nk schrijven;nederlands
+6B.18;meervoud correct schrijven;nederlands
+6B.19;au/ou schrijven;nederlands
+6B.20;ei/ij schrijven;nederlands
+6B.21;g/ch schrijven;nederlands
+6B.22;woorden met sch en schr;nederlands
+6B.23;hoofdletter aan begin zin;nederlands
+6B.24;hoofdletter bij namen;nederlands
+6B.25;punt gebruiken;nederlands
+6B.26;vraagteken gebruiken;nederlands
+6B.27;eer/oor/eur schrijven;nederlands
+6B.28;uitroepteken gebruiken;nederlands
+6B.29;verkleinwoorden correct schrijven;nederlands
+6B.30;aai/ooi/oei schrijven;nederlands
+6B.31;samengestelde woorden schrijven;nederlands
+6B.32;woorden met -d of -t aan het eind;nederlands
+6B.33;woorden met -ig en -lijk;nederlands
+6B.34;spellingcategorie herkennen;nederlands
+6B.35;f/v en s/z toepassen;nederlands
+6B.36;stam bepalen;nederlands
+6B.37;woorden met voorvoegsel schrijven;nederlands
+6B.38;c/k/s schrijven;nederlands
+6B.39;komma gebruiken;nederlands
+6B.40;woorden met achtervoegsel schrijven;nederlands
+6B.41;woordenboek of spellinghulp doelgericht gebruiken;nederlands
+6B.42;tegenwoordige tijd schrijven;nederlands
+6B.43;verleden tijd schrijven;nederlands
+6B.44;aanhalingstekens herkennen;nederlands
+6B.45;hulpmiddel kiezen;nederlands
+6B.46;d of t kiezen;nederlands
+6B.47;spelling van geleerde woorden toepassen;nederlands
+6B.48;passende formulering kiezen;nederlands
+6B.49;leenwoorden spellen;nederlands
+6B.50;trema, apostrof en koppelteken;nederlands
+6B.51;voltooid deelwoord schrijven;nederlands
+6B.52;dt-vorm correct schrijven;nederlands
+6B.53;werkwoord als bijvoeglijk naamwoord herkennen;nederlands
+6B.54;interpunctie verbeteren;nederlands
+6B.55;passend woord kiezen;nederlands
+6B.56;werkwoordspelling controleren;nederlands
+6B.57;spellingregel kiezen;nederlands
+7B.01;Nederlands vergelijken met andere talen;nederlands
+7B.02;standaardtaal en dialect onderscheiden;nederlands
+7B.03;taalverandering herkennen;nederlands
+7B.04;taalverschillen beschrijven;nederlands
+9A.01;personages herkennen;nederlands
+9A.02;hoofdpersonage bepalen;nederlands
+9A.03;setting herkennen;nederlands
+9A.04;gebeurtenissen ordenen;nederlands
+9A.05;probleem en oplossing herkennen;nederlands
+9A.06;perspectief herkennen;nederlands
+9A.07;tijdsprongen herkennen;nederlands
+9A.08;motief of terugkerend element herkennen;nederlands
+9A.09;thema herkennen;nederlands
+9A.10;verhaal interpreteren;nederlands
+9A.11;hoofd- en bijfiguren, helpers en tegenspelers;nederlands
+9A.12;karaktereigenschappen beschrijven;nederlands
+9A.13;verteltechnieken voor spanning herkennen;nederlands
+9B.01;verhaalgenre herkennen;nederlands
+9B.02;poëzie herkennen;nederlands
+9B.03;fictie en non-fictie onderscheiden;nederlands
+9B.04;kenmerken van genres herkennen;nederlands
+9B.05;genrekenmerken vergelijken;nederlands
+9B.06;literaire begrippen toepassen;nederlands
+9B.07;tekstfragment aan genre koppelen;nederlands
+9B.08;literaire vormkenmerken herkennen;nederlands
+9B.09;rijm en ritme herkennen;nederlands
+9B.10;drama herkennen;nederlands
+9B.11;visuele elementen in literatuur;nederlands
+10A.01;getallen lezen;rekenen_wiskunde
+10A.02;getallen schrijven;rekenen_wiskunde
+10A.03;getallen op de getallenlijn plaatsen;rekenen_wiskunde
+10A.04;getallen ordenen;rekenen_wiskunde
+10A.05;getallen vergelijken;rekenen_wiskunde
+10A.06;waarde van cijfers bepalen;rekenen_wiskunde
+10A.07;plaatswaarde toepassen;rekenen_wiskunde
+10A.08;afronden;rekenen_wiskunde
+10A.09;schatten;rekenen_wiskunde
+10A.10;optellen tot 20;rekenen_wiskunde
+10A.11;aftrekken tot 20;rekenen_wiskunde
+10A.12;vermenigvuldigen begrijpen;rekenen_wiskunde
+10A.13;delen begrijpen;rekenen_wiskunde
+10A.14;hoofdrekenen;rekenen_wiskunde
+10A.15;schriftelijk rekenen;rekenen_wiskunde
+10A.16;rekenstrategie kiezen;rekenen_wiskunde
+10A.17;rekenbewerking controleren;rekenen_wiskunde
+10A.18;kommagetallen lezen en schrijven;rekenen_wiskunde
+10A.19;kommagetallen vergelijken;rekenen_wiskunde
+10A.20;kommagetallen ordenen;rekenen_wiskunde
+10A.21;optellen met kommagetallen;rekenen_wiskunde
+10A.22;aftrekken met kommagetallen;rekenen_wiskunde
+10A.23;vermenigvuldigen met kommagetallen;rekenen_wiskunde
+10A.24;delen met kommagetallen;rekenen_wiskunde
+10A.25;getallen in context toepassen;rekenen_wiskunde
+10A.26;rekenteken en bewerking kiezen;rekenen_wiskunde
+10A.27;rekenvolgorde;rekenen_wiskunde
+10A.28;negatieve getallen verkennen;rekenen_wiskunde
+10A.29;grote getallen gebruiken;rekenen_wiskunde
+10A.30;rekenresultaat interpreteren;rekenen_wiskunde
+10A.31;splitsen tot 10;rekenen_wiskunde
+10A.32;optellen en aftrekken tot 100;rekenen_wiskunde
+10A.33;optellen en aftrekken tot 1000;rekenen_wiskunde
+10A.34;tafels van 1 tot en met 5 en 10;rekenen_wiskunde
+10A.35;tafels van 6 tot en met 9;rekenen_wiskunde
+10A.36;deeltafels;rekenen_wiskunde
+10A.37;splitsingen tot 20;rekenen_wiskunde
+10A.38;getallen lezen tot 100;rekenen_wiskunde
+10B.01;breuken herkennen;rekenen_wiskunde
+10B.02;breuken lezen en schrijven;rekenen_wiskunde
+10B.03;breuk als deel van geheel;rekenen_wiskunde
+10B.04;breuk op getallenlijn;rekenen_wiskunde
+10B.05;breuken vergelijken;rekenen_wiskunde
+10B.06;breuken ordenen;rekenen_wiskunde
+10B.07;gelijkwaardige breuken herkennen;rekenen_wiskunde
+10B.08;vereenvoudigen;rekenen_wiskunde
+10B.09;breuk en geheel getal;rekenen_wiskunde
+10B.10;breuk en gemengd getal;rekenen_wiskunde
+10B.11;breuk optellen gelijknamig;rekenen_wiskunde
+10B.12;breuk aftrekken gelijknamig;rekenen_wiskunde
+10B.13;breuk optellen ongelijknamig;rekenen_wiskunde
+10B.14;breuk aftrekken ongelijknamig;rekenen_wiskunde
+10B.15;breuk vermenigvuldigen;rekenen_wiskunde
+10B.16;breuk delen;rekenen_wiskunde
+10B.17;breuk van hoeveelheid;rekenen_wiskunde
+10B.18;breuk als verhouding;rekenen_wiskunde
+10B.19;breuken in context;rekenen_wiskunde
+10B.20;rekenstrategie bij breuken kiezen;rekenen_wiskunde
+10B.21;breuk als deling;rekenen_wiskunde
+10B.22;breuken, kommagetallen en procenten verbinden;rekenen_wiskunde
+10C.01;verhouding herkennen;rekenen_wiskunde
+10C.02;verhouding noteren;rekenen_wiskunde
+10C.03;verhouding vergelijken;rekenen_wiskunde
+10C.04;verhoudingstabel gebruiken;rekenen_wiskunde
+10C.05;verhoudingen vereenvoudigen;rekenen_wiskunde
+10C.06;verhoudingen uitbreiden;rekenen_wiskunde
+10C.07;verhouding en breuk verbinden;rekenen_wiskunde
+10C.08;verhouding en percentage verbinden;rekenen_wiskunde
+10C.09;verhouding en kommagetal verbinden;rekenen_wiskunde
+10C.10;schaal begrijpen;rekenen_wiskunde
+10C.11;schaal berekenen;rekenen_wiskunde
+10C.12;procent herkennen;rekenen_wiskunde
+10C.13;percentage berekenen;rekenen_wiskunde
+10C.14;percentage van hoeveelheid;rekenen_wiskunde
+10C.15;verandering in procenten;rekenen_wiskunde
+10C.16;verhoudingsproblemen oplossen;rekenen_wiskunde
+10C.17;samengestelde grootheden;rekenen_wiskunde
+11A.01;lengte meten;rekenen_wiskunde
+11A.02;lengte-eenheden herkennen;rekenen_wiskunde
+11A.03;lengte omrekenen;rekenen_wiskunde
+11A.04;gewicht meten;rekenen_wiskunde
+11A.05;gewichtseenheden herkennen;rekenen_wiskunde
+11A.06;gewicht omrekenen;rekenen_wiskunde
+11A.07;inhoud meten;rekenen_wiskunde
+11A.08;inhoudseenheden herkennen;rekenen_wiskunde
+11A.09;inhoud omrekenen;rekenen_wiskunde
+11A.10;tijd aflezen op minuten;rekenen_wiskunde
+11A.11;tijdseenheden herkennen;rekenen_wiskunde
+11A.12;tijdsduur berekenen;rekenen_wiskunde
+11A.13;geldbedragen lezen;rekenen_wiskunde
+11A.14;geldbedragen vergelijken;rekenen_wiskunde
+11A.15;geldrekenen;rekenen_wiskunde
+11A.16;temperatuur aflezen;rekenen_wiskunde
+11A.17;temperatuur vergelijken;rekenen_wiskunde
+11A.18;oppervlakte meten;rekenen_wiskunde
+11A.19;oppervlakte-eenheden;rekenen_wiskunde
+11A.20;oppervlakte berekenen;rekenen_wiskunde
+11A.21;omtrek meten en berekenen;rekenen_wiskunde
+11A.22;volume verkennen;rekenen_wiskunde
+11A.23;passende eenheid kiezen;rekenen_wiskunde
+11A.24;klokkijken: hele en halve uren;rekenen_wiskunde
+11A.25;klokkijken: kwartieren;rekenen_wiskunde
+11A.26;kalender lezen;rekenen_wiskunde
+11A.27;snelheid;rekenen_wiskunde
+11A.28;geheugenomvang;rekenen_wiskunde
+11A.29;schatten met referentiematen;rekenen_wiskunde
+12A.01;gegevens verzamelen;rekenen_wiskunde
+12A.02;gegevens ordenen;rekenen_wiskunde
+12A.03;turven;rekenen_wiskunde
+12A.04;frequentietabel lezen;rekenen_wiskunde
+12A.05;staafdiagram lezen;rekenen_wiskunde
+12A.06;beeldgrafiek lezen;rekenen_wiskunde
+12A.07;lijngrafiek lezen;rekenen_wiskunde
+12A.08;cirkeldiagram lezen;rekenen_wiskunde
+12A.09;gegevens vergelijken;rekenen_wiskunde
+12A.10;modus bepalen;rekenen_wiskunde
+12A.11;gemiddelde bepalen;rekenen_wiskunde
+12A.12;mediaan verkennen;rekenen_wiskunde
+12A.13;grafiek maken;rekenen_wiskunde
+12A.14;passende grafiek kiezen;rekenen_wiskunde
+12A.15;data interpreteren;rekenen_wiskunde
+12A.16;conclusie uit data trekken;rekenen_wiskunde
+12A.17;misleidende grafieken herkennen;rekenen_wiskunde
+12A.18;vragen bij data formuleren;rekenen_wiskunde
+12A.19;data in context gebruiken;rekenen_wiskunde
+12A.20;tabel invullen bij data;rekenen_wiskunde
+12A.21;infographic interpreteren;rekenen_wiskunde
+13A.01;patronen herkennen;rekenen_wiskunde
+13A.02;patronen voortzetten;rekenen_wiskunde
+13A.03;regelmaat beschrijven;rekenen_wiskunde
+13A.04;getalpatronen;rekenen_wiskunde
+13A.05;vormpatronen;rekenen_wiskunde
+13A.06;veranderende patronen;rekenen_wiskunde
+13A.07;verband tussen twee grootheden;rekenen_wiskunde
+13A.08;tabel bij verband maken;rekenen_wiskunde
+13A.09;grafiek bij verband maken;rekenen_wiskunde
+13A.10;verband aflezen uit grafiek;rekenen_wiskunde
+13A.11;eenvoudige regel herkennen;rekenen_wiskunde
+13A.12;regel in woorden beschrijven;rekenen_wiskunde
+13A.13;regel met symbolen beschrijven;rekenen_wiskunde
+13A.14;onbekende in eenvoudige relatie bepalen;rekenen_wiskunde
+13A.15;verbanden vergelijken;rekenen_wiskunde
+13A.16;verbanden toepassen in context;rekenen_wiskunde
+13A.17;patronen en verbanden in datasets;rekenen_wiskunde
+13A.18;beschrijving, tabel en grafiek van een verband omzetten;rekenen_wiskunde
+14A.01;vormen herkennen;rekenen_wiskunde
+14A.02;vormen benoemen;rekenen_wiskunde
+14A.03;eigenschappen van vormen;rekenen_wiskunde
+14A.04;figuren sorteren;rekenen_wiskunde
+14A.05;symmetrie herkennen;rekenen_wiskunde
+14A.06;symmetrie toepassen;rekenen_wiskunde
+14A.07;spiegelen;rekenen_wiskunde
+14A.08;draaien;rekenen_wiskunde
+14A.09;verschuiven;rekenen_wiskunde
+14A.10;standpunt en aanzicht;rekenen_wiskunde
+14A.11;plattegrond lezen;rekenen_wiskunde
+14A.12;route beschrijven;rekenen_wiskunde
+14A.13;positie bepalen;rekenen_wiskunde
+14A.14;coördinaten verkennen;rekenen_wiskunde
+14A.15;hoeken herkennen;rekenen_wiskunde
+14A.16;hoekgrootte vergelijken;rekenen_wiskunde
+14A.17;hoek meten;rekenen_wiskunde
+14A.18;veelhoeken;rekenen_wiskunde
+14A.19;ruimtelijke figuren;rekenen_wiskunde
+14A.20;netten van ruimtelijke figuren;rekenen_wiskunde
+14A.21;meetkundige constructies;rekenen_wiskunde
+14A.22;vergroten en verkleinen;rekenen_wiskunde
+14A.23;kijklijnen;rekenen_wiskunde
+15A.01;probleem begrijpen;rekenen_wiskunde
+15A.02;relevante informatie selecteren;rekenen_wiskunde
+15A.03;vraag formuleren;rekenen_wiskunde
+15A.04;strategie kiezen;rekenen_wiskunde
+15A.05;probleem opdelen;rekenen_wiskunde
+15A.06;tussenstappen plannen;rekenen_wiskunde
+15A.07;uitwerken;rekenen_wiskunde
+15A.08;oplossing controleren;rekenen_wiskunde
+15A.09;oplossing uitleggen;rekenen_wiskunde
+15A.10;strategie evalueren;rekenen_wiskunde
+15B.01;situatie vertalen naar rekenmodel;rekenen_wiskunde
+15B.02;gegevens selecteren;rekenen_wiskunde
+15B.03;schematiseren;rekenen_wiskunde
+15B.04;tabel als model gebruiken;rekenen_wiskunde
+15B.05;grafiek als model gebruiken;rekenen_wiskunde
+15B.06;tekening als model gebruiken;rekenen_wiskunde
+15B.07;formule of regel als model verkennen;rekenen_wiskunde
+15B.08;model gebruiken om te rekenen;rekenen_wiskunde
+15B.09;model controleren;rekenen_wiskunde
+15B.10;model aanpassen;rekenen_wiskunde
+15C.01;stappenplan volgen;rekenen_wiskunde
+15C.02;vaste rekenprocedure uitvoeren;rekenen_wiskunde
+15C.03;procedure in juiste volgorde zetten;rekenen_wiskunde
+15C.04;procedure uitleggen;rekenen_wiskunde
+15C.05;algoritme controleren;rekenen_wiskunde
+15C.06;fout in procedure vinden;rekenen_wiskunde
+15C.07;procedure aanpassen;rekenen_wiskunde
+15C.08;eenvoudig algoritme ontwerpen;rekenen_wiskunde
+16A.01;wiskundige begrippen herkennen;rekenen_wiskunde
+16A.02;wiskundige begrippen gebruiken;rekenen_wiskunde
+16A.03;rekentekens begrijpen;rekenen_wiskunde
+16A.04;vergelijkingstekens gebruiken;rekenen_wiskunde
+16A.05;eenheden correct noteren;rekenen_wiskunde
+16A.06;getallen en hoeveelheden representeren;rekenen_wiskunde
+16A.07;bewerking in som noteren;rekenen_wiskunde
+16A.08;situatie met som weergeven;rekenen_wiskunde
+16A.09;som met situatie verbinden;rekenen_wiskunde
+16A.10;wiskundige redenering verwoorden;rekenen_wiskunde
+16A.11;antwoord passend formuleren;rekenen_wiskunde
+16A.12;representatie kritisch beoordelen;rekenen_wiskunde
+16B.01;getallenlijn gebruiken;rekenen_wiskunde
+16B.02;rekenrek gebruiken;rekenen_wiskunde
+16B.03;geldmodel gebruiken;rekenen_wiskunde
+16B.05;maatbeker en meetinstrument gebruiken;rekenen_wiskunde
+16B.06;liniaal gebruiken;rekenen_wiskunde
+16B.07;geodriehoek gebruiken;rekenen_wiskunde
+16B.08;grafiek gebruiken;rekenen_wiskunde
+16B.09;schema gebruiken;rekenen_wiskunde
+16B.10;tabel gebruiken;rekenen_wiskunde
+16B.11;rekenmachine doelgericht gebruiken;rekenen_wiskunde
+16B.12;meetresultaat vooraf schatten;rekenen_wiskunde
+18A.01;rekenen met geld in context;rekenen_wiskunde
+18A.02;rekenen met tijd in context;rekenen_wiskunde
+18A.03;meten in dagelijkse situaties;rekenen_wiskunde
+18A.04;verhoudingen in dagelijkse situaties;rekenen_wiskunde
+18A.05;percentages in dagelijkse situaties;rekenen_wiskunde
+18A.06;data uit dagelijkse bronnen gebruiken;rekenen_wiskunde
+18A.07;schaal in dagelijkse situaties;rekenen_wiskunde
+18A.08;route en afstand in context;rekenen_wiskunde
+18A.09;oppervlakte in context;rekenen_wiskunde
+18A.10;inhoud in context;rekenen_wiskunde
+18A.11;rekenen in recepten;rekenen_wiskunde
+18A.12;rekenen bij planning;rekenen_wiskunde
+18A.13;wiskundige keuze in context;rekenen_wiskunde
+18A.14;wiskundige informatie uit media beoordelen;rekenen_wiskunde

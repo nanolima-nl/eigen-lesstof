@@ -1,0 +1,76 @@
+---
+title: Woordenlijsten
+description: Spelling oefenen met een eigen woordenlijst en eigen categorieën - herkennen, dictee, zinnendictee en werkwoordsvormen.
+---
+
+Voor spelling oefen je niet met losse vragen, maar met een **woordenlijst**. De app maakt de vragen zelf: welk woord is goed
+geschreven, een dictee, een zin. Een woordenlijst hoort bij een **indeling**: de categorieën waarin je de woorden indeelt, zoals
+*d of t aan het eind* of *ei of ij*.
+
+## Indeling
+
+```json def=indeling
+{
+  "naam": "Spellingregels",
+  "categorieen": [
+    { "code": "dt", "nummer": 1, "naam": "d of t aan het eind", "regel": "Maak het woord langer: hoor je een d, dan schrijf je een d.", "groep": 4, "maand": 2 },
+    { "code": "eij", "nummer": 2, "naam": "ei of ij", "regel": "Ei en ij klinken hetzelfde. Leer het woord uit je hoofd.", "groep": 4, "maand": 4 }
+  ]
+}
+```
+
+| Veld | Verplicht | Betekenis |
+|---|---|---|
+| `code` | Ja | Uniek in de indeling. Hiermee verwijzen woorden en niveaus naar de categorie |
+| `naam` | Ja | |
+| `regel` | Nee | De regel zoals de klas die zegt. Het kind krijgt hem als hint |
+| `nummer` | Nee | Het nummer dat kinderen kennen |
+| `hoortBij` | Nee | Code van een hoofdcategorie; het kind benoemt dan de hoofdcategorie |
+| `groep`, `maand` | Nee | Wanneer de categorie voor het eerst aan bod komt. Bepaalt wat een kind al kent en wat in een toets nieuw is |
+
+## Woordenlijst
+
+```json def=woordenlijst
+{
+  "naam": "Mijn woorden",
+  "indeling": "Spellingregels",
+  "groep": 4,
+  "woorden": [
+    { "woord": "hond", "categoriecodes": ["dt"], "dictee": true, "zin": "De hond blaft naar de postbode." },
+    { "woord": "trein", "categoriecodes": ["eij"], "dictee": true, "zin": "De trein is te laat." },
+    { "woord": "zaklamp", "categoriecodes": [], "delen": "zak-lamp", "klankgroepen": "zak-lamp" }
+  ],
+  "werkwoorden": [{ "vormen": ["vinden", "vond", "gevonden"], "soort": "klankveranderend" }, { "vormen": ["fietsen"] }],
+  "zinnen": ["De hond rent naar de trein."]
+}
+```
+
+- `indeling` is de naam van een indeling uit hetzelfde bestand. Verplicht.
+- **Woord:** `woord`, optioneel `categoriecodes`, `dictee` (komt in het dictee), `zin` (wordt voorgelezen bij het dictee),
+  `delen` en `klankgroepen` (met streepjes), en `opmerking` (voor jezelf). Een woord staat maar één keer in de lijst.
+- **Werkwoord:** `vormen`. Geef je alleen het hele werkwoord (`["fietsen"]`), dan vult de app de vormen zelf aan. Optioneel
+  `soort` (vrije tekst) en `dictee`.
+- **Zinnen:** gewone tekst, voor het zinnendictee.
+
+## Oefenvormen met een woordenlijst
+
+| `oefenvorm` | Wat het kind doet | Categorieën nodig |
+|---|---|---|
+| `woordenlijst-herkennen` | Kiezen welk woord goed is geschreven | Ja |
+| `woordenlijst-categorie` | De categorie van een woord kiezen | Ja |
+| `woordenlijst-dictee` | Het woord horen en schrijven | Nee |
+| `woordenlijst-dictee-categorieen` | Het woord schrijven en de categorieën kiezen | Ja |
+| `woordenlijst-zinnen` | Een zin horen en schrijven | Nee |
+| `woordenlijst-werkwoorden` | Een werkwoordsvorm schrijven | Nee |
+
+Op het niveau noem je de lijst:
+
+```json def=niveau
+{ "niveau": 1, "oefenvorm": "woordenlijst-herkennen", "woordenlijst": "Mijn woorden", "categoriecodes": ["dt"], "kentTotEnMet": "dt" }
+```
+
+- `woordenlijst`: de naam van een lijst uit het bestand. Verplicht.
+- `categoriecodes`: welke categorieën dit niveau oefent. Leeg of weggelaten: alle woorden.
+- `kentTotEnMet`: de laatste categorie die het kind al kent. Daarmee bepaalt de app uit welke categorieën het kind kan kiezen.
+
+Geef per categorie minstens 5 woorden. Een compleet voorbeeld staat bij [Voorbeelden](/eigen-lesstof/voorbeelden/).

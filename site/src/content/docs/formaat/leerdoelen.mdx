@@ -1,0 +1,82 @@
+---
+title: Leerdoelen en niveaus
+description: De velden van een leerdoel en zijn niveaus in een nano-pakket, met de instellingen per niveau.
+---
+
+## Leerdoel
+
+```json def=leerdoel
+{
+  "naam": "Tafels van 6, 7 en 8",
+  "vak": "rekenen_wiskunde",
+  "beschrijving": "Het kind kent de tafels van 6, 7 en 8 uit het hoofd.",
+  "leerlijnCode": "10A.35",
+  "allesOefenen": true,
+  "niveaus": [
+    { "niveau": 2, "oefenvorm": "getal", "vragen": [{ "vraag": "Hoeveel is 7 x 6?", "antwoord": 42 }] }
+  ]
+}
+```
+
+| Veld | Verplicht | Betekenis |
+|---|---|---|
+| `naam` | Ja | Uniek in de module, hoogstens 200 tekens. Je kind ziet deze naam |
+| `vak` | Ja | Een vakcode, zie hieronder |
+| `beschrijving` | Nee | Tekst voor de ouder of leraar |
+| `leerlijnCode` | Nee | Het leerdoel uit de leerlijn van de app waar dit bij past. De code moet bestaan; zie [leerlijncodes.csv](/eigen-lesstof/instructie/leerlijncodes.csv) |
+| `uitleg` | Nee | Kaarten die je kind ziet voordat het begint, zie [Uitleg vooraf](/eigen-lesstof/formaat/uitleg/) |
+| `allesOefenen` | Nee, standaard aan | Je kind kan alle vragen of woorden blijven oefenen, ook als het leerdoel behaald is. `false` zet het uit |
+| `niveaus` | Ja | Minstens één niveau |
+
+### Vakken
+
+| Code | Vak |
+|---|---|
+| `aardrijkskunde` | Aardrijkskunde |
+| `engels` | Engels |
+| `geschiedenis` | Geschiedenis |
+| `natuur_en_techniek` | Natuur en techniek |
+| `nederlands` | Nederlands |
+| `rekenen_wiskunde` | Rekenen wiskunde |
+| `verkeer` | Verkeer |
+
+De actuele lijst staat altijd in de [AI-instructie](/eigen-lesstof/instructie/ai-instructie.md) en het
+[schema](/eigen-lesstof/schema/nano-pakket.schema.json).
+
+## Niveau
+
+Een leerdoel heeft niveau 1, 2 en/of 3, elk hoogstens één keer. Een kind begint op het laagste niveau.
+
+| Niveau | Naam | Het kind… |
+|---|---|---|
+| 1 | Begrijpen | herkent en kiest, met hulp |
+| 2 | Zelfstandig | doet het zelf, zonder hulp |
+| 3 | Toepassen | gebruikt het in een nieuwe situatie |
+
+```json def=niveau
+{
+  "niveau": 1,
+  "oefenvorm": "invullen",
+  "beschrijving": "Hoofdsteden typen.",
+  "hoofdlettergevoelig": true,
+  "voorlezen": true,
+  "tweedePoging": true,
+  "goedTekst": "Goed zo!",
+  "foutTekst": "Kijk nog eens naar de kaart.",
+  "vragen": [{ "vraag": "Wat is de hoofdstad van Frankrijk?", "antwoord": "Parijs" }]
+}
+```
+
+| Veld | Verplicht | Betekenis |
+|---|---|---|
+| `niveau` | Ja | 1, 2 of 3 |
+| `oefenvorm` | Ja | Zie [Oefenvormen](/eigen-lesstof/formaat/oefenvormen/) |
+| `beschrijving` | Nee | Tekst voor de ouder of leraar |
+| `vragen` | Bij eigen vragen | Minstens 5 om te kunnen publiceren, hoogstens 500 |
+| `leesteksten` | In plaats van `vragen` | Alleen bij `meerkeuze`, zie [Leesteksten](/eigen-lesstof/formaat/oefenvormen/#leesteksten) |
+| `woordenlijst`, `categoriecodes`, `kentTotEnMet` | Bij een woordenlijst | Zie [Woordenlijsten](/eigen-lesstof/formaat/woordenlijsten/) |
+| `volledigKennen` | Nee, standaard uit | Het kind moet elke vraag kennen, niet alleen genoeg goed hebben. Niet bij een woordenlijst |
+| `hoofdlettergevoelig` | Nee, standaard uit | Alleen bij `invullen`: *parijs* is dan fout |
+| `voorlezen` | Nee, standaard aan | De vraag kan worden voorgelezen |
+| `tweedePoging` | Nee, standaard aan | Na een fout krijgt het kind eerst een hint of *"Kijk nog eens goed."* en een tweede kans |
+| `goedTekst`, `foutTekst` | Nee | Eigen tekst na een goed antwoord, of na het definitieve foute antwoord. Niet bij een woordenlijst |

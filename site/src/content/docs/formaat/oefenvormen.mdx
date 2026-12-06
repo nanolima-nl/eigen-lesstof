@@ -1,0 +1,146 @@
+---
+title: Oefenvormen
+description: Alle oefenvormen voor eigen vragen in Stofferblik, van meerkeuze tot een stip op de kaart, elk met een voorbeeld in JSON.
+---
+
+Elk niveau heeft één `oefenvorm`. Bij een oefenvorm met eigen vragen heeft elke vraag een `vraag` en de velden van die vorm.
+Tekst is hoogstens 500 tekens. Voor spelling met een woordenlijst zijn er aparte vormen: zie
+[Woordenlijsten](/eigen-lesstof/formaat/woordenlijsten/).
+
+## Velden bij elke vraag
+
+| Veld | Betekenis |
+|---|---|
+| `vraag` | De vraag. Verplicht |
+| `uitleg` | Tekst na een fout antwoord |
+| `hints` | Lijst van hoogstens 3 hints; het kind krijgt ze een voor een |
+| `weergave` | Wat er boven de vraag staat, zie [Weergaven](/eigen-lesstof/formaat/weergaven/). Niet bij `kaart-aanwijzen` en niet in een leestekst |
+| `letOp` | Bij `meerkeuze`, `invullen` en `getal`: een eigen tekst per fout antwoord, zie [Goede vragen](/eigen-lesstof/goede-vragen/#let-op-bij-een-bekende-fout) |
+
+## meerkeuze
+
+Eén goed antwoord kiezen. `keuzes` heeft minstens 2 keuzes, zonder dubbele, met het antwoord erin. De app schudt de keuzes,
+behalve met `"vasteVolgorde": true` (handig bij getallen van klein naar groot).
+
+```json def=vraag-meerkeuze
+{
+  "vraag": "Hoeveel is 12 + 9?",
+  "antwoord": "21",
+  "keuzes": ["21", "20", "22", "31"],
+  "uitleg": "12 + 8 = 20, en nog 1 erbij is 21.",
+  "hints": ["Maak eerst 20.", "12 + 8 = 20."],
+  "letOp": [{ "antwoord": "31", "tekst": "Je telde 9 bij de tientallen op. 9 is 9 enen." }]
+}
+```
+
+## meerdere-goed
+
+Alle goede antwoorden kiezen. `antwoorden` staan allemaal in `keuzes`.
+
+```json def=vraag-meerdere-goed
+{ "vraag": "Welke getallen zijn even?", "antwoorden": ["4", "10"], "keuzes": ["3", "4", "7", "10"] }
+```
+
+## juist-onjuist
+
+Een bewering beoordelen. `antwoord` is `Juist` of `Onjuist`.
+
+```json def=vraag-juist-onjuist
+{ "vraag": "7 x 8 = 54", "antwoord": "Onjuist", "uitleg": "7 x 8 = 56." }
+```
+
+## invullen
+
+Tekst typen. `ookGoed` noemt andere schrijfwijzen die ook goed zijn. Hoofdletters tellen niet mee, tenzij het niveau
+`hoofdlettergevoelig` heeft.
+
+```json def=vraag-invullen
+{ "vraag": "Schrijf in het Engels: paard", "antwoord": "horse", "ookGoed": ["a horse"] }
+```
+
+## getal
+
+Een getal invullen. `antwoord` is een JSON-getal, ook bij een kommagetal: `3.5`.
+
+```json def=vraag-getal
+{ "vraag": "Hoeveel is de helft van 7?", "antwoord": 3.5, "letOp": [{ "antwoord": 3, "tekst": "De helft van 6 is 3, van 7 is het een half meer." }] }
+```
+
+## koppelen
+
+Links aan rechts koppelen. `paren` heeft minstens 2 paren; links en rechts komt elke waarde één keer voor.
+
+```json def=vraag-koppelen
+{
+  "vraag": "Koppel het woord aan het tegenovergestelde.",
+  "paren": [{ "links": "groot", "rechts": "klein" }, { "links": "warm", "rechts": "koud" }, { "links": "snel", "rechts": "langzaam" }]
+}
+```
+
+## volgorde
+
+In de goede volgorde zetten. `volgorde` staat in de goede volgorde; de app schudt.
+
+```json def=vraag-volgorde
+{ "vraag": "Zet de dagen in de goede volgorde.", "volgorde": ["maandag", "dinsdag", "woensdag", "donderdag"] }
+```
+
+## woorden-aanwijzen
+
+Woorden in een zin aantikken. In `tekst` staan de goede woorden tussen haken.
+
+```json def=vraag-woorden-aanwijzen
+{ "vraag": "Tik de werkwoorden aan.", "tekst": "De kat [slaapt] en de hond [blaft]." }
+```
+
+## getallenlijn
+
+Een punt op de getallenlijn kiezen. De lijn loopt `van` … `tot` in stappen van `stap` (hoogstens 1000 stappen), en het
+`antwoord` ligt op een stap. Met `getalElke` staat er niet bij elk streepje een getal.
+
+```json def=vraag-getallenlijn
+{ "vraag": "Waar staat 70?", "van": 0, "tot": 100, "stap": 10, "getalElke": 50, "antwoord": 70 }
+```
+
+## klok-zetten
+
+De wijzers op de goede tijd zetten. `antwoord` is een tijd als `"3:30"`, uren 1 tot en met 12. Optioneel `begintijd` (waar de
+klok begint) en `minutenstap` (hoeveel minuten een draai is; standaard 30).
+
+```json def=vraag-klok-zetten
+{ "vraag": "Zet de klok op half vier.", "antwoord": "3:30", "begintijd": "12:00", "minutenstap": 30 }
+```
+
+## kaart-aanwijzen
+
+Een genummerde stip op de kaart aantikken. Zie [Kaarten](/eigen-lesstof/formaat/kaarten/) voor de ondergronden.
+
+```json def=vraag-kaart-aanwijzen
+{
+  "vraag": "Wijs Parijs aan.",
+  "ondergrond": "FR",
+  "antwoord": "Parijs",
+  "stippen": [{ "naam": "Parijs", "lat": 48.86, "lon": 2.35 }, { "naam": "Lyon", "lat": 45.76, "lon": 4.84 }]
+}
+```
+
+## Leesteksten
+
+Meerdere meerkeuzevragen bij één tekst. Het kind leest eerst de tekst en beantwoordt dan de vragen. Gebruik op een niveau met
+`meerkeuze` het veld `leesteksten` in plaats van `vragen`. Een tekst is hoogstens 4000 tekens.
+
+```json def=niveau
+{
+  "niveau": 3,
+  "oefenvorm": "meerkeuze",
+  "leesteksten": [
+    {
+      "tekst": "De bever bouwt een dam van takken en modder. Achter de dam komt het water hoger te staan. Zo kan de bever onder water naar zijn hol zwemmen, waar hij veilig is.",
+      "vragen": [
+        { "vraag": "Waarom bouwt de bever een dam?", "antwoord": "Zodat hij onder water naar zijn hol kan", "keuzes": ["Zodat hij onder water naar zijn hol kan", "Omdat hij van takken houdt", "Om vissen te vangen"] },
+        { "vraag": "Waarvan maakt de bever een dam?", "antwoord": "Van takken en modder", "keuzes": ["Van takken en modder", "Van stenen", "Van zand en gras"] }
+      ]
+    }
+  ]
+}
+```

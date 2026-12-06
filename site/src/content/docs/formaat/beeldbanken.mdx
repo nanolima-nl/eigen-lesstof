@@ -1,0 +1,43 @@
+---
+title: Beeldbanken
+description: Eigen plaatjes bij vragen, zoals verkeersborden, in een beeldbank in het pakket.
+---
+
+Een **beeldbank** is een verzameling plaatjes in de module, bijvoorbeeld verkeersborden. Een vraag gebruikt een plaatje met een
+[weergave](/eigen-lesstof/formaat/weergaven/) `afbeelding`. Plaatjes komen alleen met een pakket binnen.
+
+```json def=beeldbank
+{
+  "naam": "Vormen",
+  "afbeeldingen": [
+    {
+      "naam": "rood-vierkant",
+      "altTekst": "Een rood vierkant",
+      "bestand": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgZmlsbD0iI2UxMWQ0OCIvPjwvc3ZnPg=="
+    }
+  ]
+}
+```
+
+| Veld | Betekenis |
+|---|---|
+| `naam` | Uniek in de beeldbank |
+| `altTekst` | Beschrijving voor wie het plaatje niet kan zien. Verplicht |
+| `bestand` | Het plaatje als data-URI: SVG, PNG, JPG of WebP, hoogstens 500 KB |
+
+Een beeldbank heeft hoogstens 500 plaatjes. Een SVG mag niets uitvoeren en niets van buiten laden.
+
+In een vraag verwijs je met `"Beeldbank/naam"`:
+
+```json def=vraag-meerkeuze
+{
+  "vraag": "Welke vorm zie je?",
+  "antwoord": "Een vierkant",
+  "keuzes": ["Een vierkant", "Een cirkel", "Een driehoek"],
+  "weergave": { "soort": "afbeelding", "afbeelding": "Vormen/rood-vierkant" }
+}
+```
+
+Gebruik alleen plaatjes die je zelf hebt gemaakt of die je mag gebruiken. Een AI-hulp maakt geen betrouwbare plaatjes: laat die
+de beeldbank weglaten en voeg je eigen plaatjes zelf toe. Kan het ook met een tabel, grafiek, klok of kaart? Dan is een
+[weergave](/eigen-lesstof/formaat/weergaven/) handiger, want die tekent de app zelf.

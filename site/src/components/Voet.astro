@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+<div class="voet">
+    <p>
+        Deze handleiding hoort bij <a href="https://www.stofferblik.nl/">Stofferblik</a>, de oefenapp voor groep 3 tot en met 8.
+        Lees op de website <a href="https://www.stofferblik.nl/eigen-lesstof">wat je met eigen lesstof kunt</a>.
+    </p>
+    <p class="klein">
+        Gemaakt door Nanolima. Tekst onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>,
+        voorbeelden en schema onder <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>.
+        Fout gezien of iets onduidelijk? <a href="https://github.com/nanolima-nl/eigen-lesstof/issues">Meld het op GitHub</a>.
+    </p>
+</div>
+
+<style>
+    .voet {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--sl-color-hairline);
+        color: var(--sl-color-gray-2);
+        font-size: var(--sl-text-sm);
+    }
+
+    .voet p {
+        margin: 0 0 0.5rem;
+    }
+
+    .klein {
+        font-size: var(--sl-text-xs);
+    }
+</style>

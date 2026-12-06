@@ -1,0 +1,90 @@
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Spelling: d of t, ei of ij",
+  "beschrijving": "Een eigen woordenlijst met twee spellingregels: d of t aan het eind van een woord, en ei of ij.",
+  "bron": "Voorbeeld uit de handleiding eigen lesstof",
+  "indelingen": [
+    {
+      "naam": "Spellingregels",
+      "categorieen": [
+        { "code": "dt", "nummer": 1, "naam": "d of t aan het eind", "regel": "Maak het woord langer: hoor je een d, dan schrijf je een d.", "groep": 4, "maand": 2 },
+        { "code": "eij", "nummer": 2, "naam": "ei of ij", "regel": "Ei en ij klinken hetzelfde. Leer het woord uit je hoofd.", "groep": 4, "maand": 4 }
+      ]
+    }
+  ],
+  "woordenlijsten": [
+    {
+      "naam": "Mijn woorden",
+      "indeling": "Spellingregels",
+      "groep": 4,
+      "woorden": [
+        { "woord": "hond", "categoriecodes": ["dt"], "dictee": true, "zin": "De hond blaft naar de postbode." },
+        { "woord": "kat", "categoriecodes": ["dt"], "dictee": true, "zin": "De kat ligt in de zon." },
+        { "woord": "brood", "categoriecodes": ["dt"], "dictee": true, "zin": "We eten brood met kaas." },
+        { "woord": "voet", "categoriecodes": ["dt"], "dictee": true, "zin": "Mijn voet doet pijn." },
+        { "woord": "hoed", "categoriecodes": ["dt"], "dictee": true, "zin": "Opa draagt een hoed." },
+        { "woord": "bed", "categoriecodes": ["dt"], "dictee": true, "zin": "Ik ga vroeg naar bed." },
+        { "woord": "geit", "categoriecodes": ["eij"], "dictee": true, "zin": "De geit eet gras." },
+        { "woord": "ijs", "categoriecodes": ["eij"], "dictee": true, "zin": "In de zomer eten we ijs." },
+        { "woord": "trein", "categoriecodes": ["eij"], "dictee": true, "zin": "De trein is te laat." },
+        { "woord": "wijk", "categoriecodes": ["eij"], "dictee": true, "zin": "Wij wonen in een rustige wijk." },
+        { "woord": "klein", "categoriecodes": ["eij"], "dictee": true, "zin": "De muis is klein." },
+        { "woord": "tijd", "categoriecodes": ["eij", "dt"], "dictee": true, "zin": "Het is tijd om te gaan." }
+      ],
+      "zinnen": [
+        "De hond rent naar de trein.",
+        "Wij eten ijs in bed.",
+        "De geit heeft een kleine voet."
+      ]
+    }
+  ],
+  "leerdoelen": [
+    {
+      "naam": "d of t aan het eind",
+      "vak": "nederlands",
+      "beschrijving": "Het kind schrijft de goede d of t aan het eind van een woord door het woord langer te maken.",
+      "uitleg": {
+        "kaarten": [
+          { "soort": "regel", "tekst": "Aan het eind van een woord hoor je altijd een t. Maak het woord langer om te horen of het een d of een t is." },
+          { "soort": "voorbeeld", "tekst": "hond of hont?", "stappen": ["Maak het woord langer: honden.", "Je hoort een d.", "Dus schrijf je hond."] },
+          {
+            "soort": "proberen",
+            "vraag": "Hoe schrijf je het?",
+            "oefenvorm": "meerkeuze",
+            "antwoord": "brood",
+            "keuzes": ["brood", "broot"],
+            "uitleg": "Langer: broden. Je hoort een d."
+          }
+        ]
+      },
+      "niveaus": [
+        { "niveau": 1, "oefenvorm": "woordenlijst-herkennen", "woordenlijst": "Mijn woorden", "categoriecodes": ["dt"], "kentTotEnMet": "dt" },
+        { "niveau": 2, "oefenvorm": "woordenlijst-dictee", "woordenlijst": "Mijn woorden", "categoriecodes": ["dt"] },
+        { "niveau": 3, "oefenvorm": "woordenlijst-zinnen", "woordenlijst": "Mijn woorden" }
+      ]
+    },
+    {
+      "naam": "ei of ij",
+      "vak": "nederlands",
+      "beschrijving": "Het kind schrijft woorden met ei of ij goed.",
+      "niveaus": [
+        { "niveau": 1, "oefenvorm": "woordenlijst-herkennen", "woordenlijst": "Mijn woorden", "categoriecodes": ["eij"], "kentTotEnMet": "eij" },
+        { "niveau": 2, "oefenvorm": "woordenlijst-dictee", "woordenlijst": "Mijn woorden", "categoriecodes": ["eij"] }
+      ]
+    }
+  ],
+  "toetsen": [
+    {
+      "naam": "Dictee mijn woorden",
+      "soort": "woordenlijst",
+      "vak": "nederlands",
+      "woordenlijst": "Mijn woorden",
+      "categoriecodes": ["dt", "eij"],
+      "nieuweCategoriecodes": ["eij"],
+      "dicteeVragen": 10,
+      "categorieVragen": 4
+    }
+  ]
+}

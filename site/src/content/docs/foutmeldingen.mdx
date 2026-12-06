@@ -1,0 +1,54 @@
+---
+title: Foutmeldingen bij het importeren
+description: Wat de meldingen bij het importeren van een pakket betekenen en hoe je ze oplost.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Bij het importeren controleert de app eerst de **vorm** van het bestand: bestaan alle velden, en is elke waarde van de goede
+soort? Klopt de vorm, dan volgt de **inhoud**: verwijzingen, lengtes, antwoorden die in de keuzes staan. Elke melding noemt de
+plek. Er wordt niets opgeslagen zolang er een fout in staat.
+
+<Aside type="tip">
+Gebruik je een AI-hulp? Kies **Fouten kopiëren** en geef de meldingen terug aan de AI. Die kan ze meestal meteen oplossen.
+</Aside>
+
+## Vorm
+
+| Melding (ongeveer) | Wat er aan de hand is |
+|---|---|
+| `$.leerdoelen[0].niveaus[0].focus: dit veld kent het formaat niet.` | Een veld met een naam die niet bestaat. Vaak een tikfout of een Engelse naam (`question` in plaats van `vraag`). Het pad wijst het veld aan: het eerste leerdoel, het eerste niveau |
+| `…: dit moet een getal zijn.` | Een getal tussen aanhalingstekens (`"42"`), of tekst waar een getal hoort |
+| `Dit pakket heeft versie 2; deze app leest alleen versie 1.` | Zet `"versie": 1` |
+| `Dit is geen pakket (formaat …)` | Zet `"formaat": "nano-pakket"` |
+| `Geef het pakket een naam van hoogstens 100 tekens` | `naam` bovenaan ontbreekt of is te lang |
+
+## Inhoud
+
+| Melding (ongeveer) | Wat je doet |
+|---|---|
+| `Onbekend vak: "…". Kies uit: …` | Gebruik een [vakcode](/eigen-lesstof/formaat/leerdoelen/#vakken) |
+| `"…" hoort niet bij …` | Een veld dat niet bij de oefenvorm van het niveau past, zoals `keuzes` bij `invullen`. Zie [Oefenvormen](/eigen-lesstof/formaat/oefenvormen/) |
+| `Dit niveau heeft geen vragen.` | Voeg `vragen` toe, of bij een woordenlijst `woordenlijst` |
+| `Deze vraag staat er twee keer in.` | Twee vragen zijn precies gelijk |
+| `… staat niet in het bestand. Een module bevat alles wat ze nodig heeft.` | Een woordenlijst, indeling of beeldbank waar je naar verwijst, staat niet in hetzelfde bestand, of de naam is anders geschreven |
+| `… staat niet in de beeldbank.` | Het plaatje uit `"Beeldbank/naam"` bestaat niet in die beeldbank |
+| `Het leerdoel … bestaat niet in de leerlijn.` | De `leerlijnCode` klopt niet. Zoek de code op in [leerlijncodes.csv](/eigen-lesstof/instructie/leerlijncodes.csv), of laat het veld weg |
+| `Onbekende weergave "…". Kies uit: …` | Zie [Weergaven](/eigen-lesstof/formaat/weergaven/) |
+| `Elke rij van de tabel moet even lang zijn.` | Een rij in een `tabel` heeft meer of minder cellen dan de andere |
+| `Het goede antwoord ligt niet op een stap van de getallenlijn.` | Bij `getallenlijn` moet het antwoord op `van` plus een aantal keer `stap` liggen |
+| `Met deze minutenstap kan het kind de goede tijd niet zetten.` | Bij `klok-zetten`: kies een `minutenstap` waarmee het antwoord te halen is, of laat hem weg |
+| `Zet de goede woorden tussen haken` | Bij `woorden-aanwijzen` staan de goede woorden tussen `[` en `]` |
+| `De coördinaat … ligt buiten de ondergrond …` | De `lat` of `lon` ligt niet op de gekozen kaart. Let op: `lat` is noord-zuid, `lon` is oost-west |
+| `… liggen op een telefoon te dicht bij elkaar. Kies een kleinere ondergrond.` | Stippen bij `kaart-aanwijzen` liggen te dicht op elkaar; kies bijvoorbeeld `NL` in plaats van `europa` |
+| `Uitleg, kaart 1: onbekende soort …` | Een uitlegkaart is `regel`, `voorbeeld` of `proberen` |
+
+## Meldingen die geen fout zijn
+
+- **"vraag 3 kleurt: …"** zegt welk land, welke rivier of welke provincie de app op je coördinaat vond. Controleer of dat is wat
+  je bedoelt.
+- **Waarschuwingen bij publiceren**, zoals te weinig vragen. Het leerdoel wordt dan opgeslagen als concept. Los het op en
+  publiceer opnieuw.
+
+Staat jouw melding er niet bij, of snap je hem niet? [Meld het op GitHub](https://github.com/nanolima-nl/eigen-lesstof/issues),
+dan breiden we deze pagina uit.

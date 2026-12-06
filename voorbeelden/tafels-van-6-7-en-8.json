@@ -1,0 +1,146 @@
+{
+  "$schema": "https://nanolima-nl.github.io/eigen-lesstof/schema/nano-pakket.schema.json",
+  "formaat": "nano-pakket",
+  "versie": 1,
+  "naam": "Tafels van 6, 7 en 8",
+  "beschrijving": "Oefenen met de tafels van 6, 7 en 8: eerst met een plaatje, dan uit het hoofd, dan in verhaaltjessommen.",
+  "bron": "Voorbeeld uit de handleiding eigen lesstof",
+  "leerdoelen": [
+    {
+      "naam": "Tafels van 6, 7 en 8",
+      "vak": "rekenen_wiskunde",
+      "beschrijving": "Het kind kent de tafels van 6, 7 en 8 uit het hoofd en gebruikt ze in een verhaaltjessom.",
+      "uitleg": {
+        "kaarten": [
+          { "soort": "regel", "tekst": "Een keersom is een snelle manier om gelijke groepjes op te tellen. 3 x 6 is drie groepjes van 6." },
+          {
+            "soort": "voorbeeld",
+            "tekst": "Hoeveel is 7 x 6?",
+            "stappen": ["Je weet: 5 x 6 = 30.", "Er komen nog 2 groepjes van 6 bij: 12.", "30 + 12 = 42, dus 7 x 6 = 42."]
+          },
+          {
+            "soort": "proberen",
+            "vraag": "Hoeveel is 6 x 8?",
+            "oefenvorm": "getal",
+            "antwoord": 48,
+            "uitleg": "5 x 8 = 40, en nog één groepje van 8 erbij: 48."
+          }
+        ]
+      },
+      "niveaus": [
+        {
+          "niveau": 1,
+          "oefenvorm": "meerkeuze",
+          "beschrijving": "Met een plaatje van de groepjes.",
+          "vragen": [
+            {
+              "vraag": "Hoeveel is 6 x 6?",
+              "antwoord": "36",
+              "keuzes": ["36", "12", "30", "42"],
+              "weergave": { "soort": "tekst", "tekst": "6 + 6 + 6 + 6 + 6 + 6" },
+              "hints": ["Tel eerst 5 rijen van 6.", "5 x 6 = 30. Hoeveel komt erbij?"]
+            },
+            {
+              "vraag": "Welke som hoort bij 4 groepjes van 7?",
+              "antwoord": "4 x 7",
+              "keuzes": ["4 x 7", "4 + 7", "7 x 7", "4 x 4"],
+              "uitleg": "4 groepjes van 7 is 4 keer 7: 4 x 7."
+            },
+            {
+              "vraag": "Hoeveel is 3 x 8?",
+              "antwoord": "24",
+              "keuzes": ["24", "11", "21", "32"],
+              "weergave": { "soort": "tekst", "tekst": "8 + 8 + 8" },
+              "letOp": [{ "antwoord": "11", "tekst": "Je hebt 3 + 8 gedaan. Bij x tel je 3 groepjes van 8 op." }]
+            },
+            {
+              "vraag": "Hoeveel is 2 x 7?",
+              "antwoord": "14",
+              "keuzes": ["14", "9", "27", "21"],
+              "letOp": [{ "antwoord": "9", "tekst": "Je hebt 2 + 7 gedaan. 2 x 7 is 7 + 7." }]
+            },
+            {
+              "vraag": "Hoeveel is 10 x 6?",
+              "antwoord": "60",
+              "keuzes": ["60", "16", "106", "66"],
+              "uitleg": "Keer 10: zet een 0 achter het getal. 6 wordt 60."
+            },
+            {
+              "vraag": "Hoeveel is 5 x 8?",
+              "antwoord": "40",
+              "keuzes": ["40", "13", "45", "35"],
+              "uitleg": "5 x 8 is de helft van 10 x 8 = 80. De helft van 80 is 40."
+            }
+          ]
+        },
+        {
+          "niveau": 2,
+          "oefenvorm": "getal",
+          "beschrijving": "Uit het hoofd.",
+          "vragen": [
+            { "vraag": "Hoeveel is 7 x 6?", "antwoord": 42, "hints": ["Begin bij 5 x 6 = 30."], "letOp": [{ "antwoord": 13, "tekst": "Je hebt 7 + 6 gedaan." }] },
+            { "vraag": "Hoeveel is 8 x 7?", "antwoord": 56, "hints": ["Begin bij 10 x 7 = 70 en haal er 2 x 7 af."] },
+            { "vraag": "Hoeveel is 6 x 6?", "antwoord": 36 },
+            { "vraag": "Hoeveel is 9 x 8?", "antwoord": 72, "hints": ["10 x 8 = 80. Haal er één 8 af."] },
+            { "vraag": "Hoeveel is 4 x 7?", "antwoord": 28 },
+            { "vraag": "Hoeveel is 7 x 7?", "antwoord": 49 },
+            { "vraag": "Hoeveel is 8 x 8?", "antwoord": 64 },
+            { "vraag": "Hoeveel is 6 x 9?", "antwoord": 54 }
+          ]
+        },
+        {
+          "niveau": 3,
+          "oefenvorm": "getal",
+          "beschrijving": "Verhaaltjessommen.",
+          "vragen": [
+            {
+              "vraag": "Een doos eieren heeft 6 eieren. Opa koopt 4 dozen. Hoeveel eieren heeft hij?",
+              "antwoord": 24,
+              "uitleg": "4 dozen van 6 eieren: 4 x 6 = 24.",
+              "letOp": [{ "antwoord": 10, "tekst": "Je hebt 4 + 6 gedaan. Het zijn 4 dozen van 6." }]
+            },
+            {
+              "vraag": "Een week heeft 7 dagen. Hoeveel dagen zijn 3 weken?",
+              "antwoord": 21,
+              "uitleg": "3 x 7 = 21."
+            },
+            {
+              "vraag": "Een spin heeft 8 poten. Hoeveel poten hebben 5 spinnen samen?",
+              "antwoord": 40,
+              "uitleg": "5 x 8 = 40."
+            },
+            {
+              "vraag": "Sam leest elke dag 7 bladzijden. Hoeveel bladzijden leest hij in 6 dagen?",
+              "antwoord": 42,
+              "uitleg": "6 x 7 = 42."
+            },
+            {
+              "vraag": "In een rij staan 8 stoelen. Er zijn 6 rijen. Hoeveel stoelen zijn er?",
+              "antwoord": 48,
+              "uitleg": "6 x 8 = 48."
+            },
+            {
+              "vraag": "Een pakje sap kost 2 euro. Fien koopt er 7. Hoeveel euro betaalt ze?",
+              "antwoord": 14,
+              "uitleg": "7 x 2 = 14 euro."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "toetsen": [
+    {
+      "naam": "Toets tafels van 6, 7 en 8",
+      "soort": "leerdoelen",
+      "vak": "rekenen_wiskunde",
+      "tijdMinuten": 15,
+      "voldoendePercentage": 80,
+      "doorElkaar": true,
+      "onderdelen": [
+        { "leerdoel": "Tafels van 6, 7 en 8", "naam": "Uit het hoofd", "niveau": 2, "aantal": 6 },
+        { "leerdoel": "Tafels van 6, 7 en 8", "naam": "Verhaaltjessommen", "niveau": 3, "aantal": 4 }
+      ]
+    }
+  ]
+}

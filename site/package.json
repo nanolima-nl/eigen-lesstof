@@ -1,0 +1,23 @@
+{
+  "name": "eigen-lesstof-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "kopieer": "node scripts/kopieer.mjs",
+    "dev": "npm run kopieer && astro dev",
+    "build": "npm run kopieer && astro build",
+    "preview": "astro preview",
+    "controleer": "node scripts/controleer.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

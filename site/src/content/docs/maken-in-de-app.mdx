@@ -1,0 +1,66 @@
+---
+title: Lesstof maken in de app
+description: Stap voor stap een eigen leerdoel maken in de wizard van Stofferblik, met niveaus, een oefenvorm, je eigen vragen en terugkoppeling.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+In de app maak je eerst een **module** en daarin een of meer **leerdoelen**. Een wizard leidt je door elk leerdoel.
+
+## Een module maken
+
+Ga naar het tabblad **Lesstof** (ouder) of **Eigen lesstof** (leraar). Typ een naam bij *Naam van een nieuwe module* en kies
+**Module maken**. Op de pagina van de module zie je daarna:
+
+- **Leerdoelen**: maak een nieuw leerdoel met een naam en een vak, en zet de leerdoelen in de volgorde waarin je kind ze krijgt.
+- **Woordenlijsten en indelingen**: voor spelling. Zie [Woordenlijsten](/eigen-lesstof/formaat/woordenlijsten/).
+- **Beeldbanken**: plaatjes die bij de vragen horen. Die komen binnen met een [pakket](/eigen-lesstof/formaat/beeldbanken/).
+- **Toetsen**: een toets over de leerdoelen van de module of over een woordenlijst.
+- **Toewijzen** en **Delen**: zie [Toewijzen en delen](/eigen-lesstof/delen/).
+
+## Een leerdoel in de wizard
+
+<Steps>
+
+1. **Leerdoel.** De naam en het vak. De naam ziet je kind op de kaart, dus houd hem kort: *Tafels van 6, 7 en 8*, *Voorrang*.
+
+2. **Niveaus.** Kies welke niveaus het leerdoel heeft. Een kind begint op het laagste niveau.
+   - **1 Begrijpen**: herkennen en kiezen, met hulp.
+   - **2 Zelfstandig**: zelf doen, zonder hulp.
+   - **3 Toepassen**: gebruiken in een nieuwe situatie.
+
+   Je hoeft niet alle drie te gebruiken. Voor een rijtje feiten zijn niveau 1 en 2 vaak genoeg.
+
+3. **Oefenvorm per niveau.** Bijvoorbeeld meerkeuze op niveau 1 en invullen op niveau 2. Op elk niveau kan een andere vorm.
+   De vormen staan op de pagina [Oefenvormen](/eigen-lesstof/formaat/oefenvormen/).
+
+4. **Inhoud.** Vul de vragen in een tabel in: per rij één vraag. Met **Plakken uit Excel of een tekstbestand** zet je een hele
+   lijst in één keer in de tabel. Geef per niveau minstens 5 vragen; anders kun je het leerdoel niet publiceren.
+
+5. **Terugkoppeling en hulp.** Per niveau: een eigen tekst na een goed of fout antwoord, of de vraag voorgelezen kan worden,
+   en of je kind na een fout een tweede poging krijgt.
+
+6. **Proberen.** Je ziet de vragen zoals een kind ze ziet. Wat je hier doet, telt nergens mee.
+
+7. **Publiceren.** Pas na het publiceren kan je kind het leerdoel oefenen. Zolang je het niet publiceert, is het een concept.
+   Een gepubliceerd leerdoel kun je later aanpassen; je publiceert dan opnieuw.
+
+</Steps>
+
+<Aside type="note" title="Alleen via een pakket">
+Een paar dingen kun je niet in de wizard invullen, wel in een [pakketbestand](/eigen-lesstof/maken-als-bestand/): de
+[uitleg vooraf](/eigen-lesstof/formaat/uitleg/), een [weergave](/eigen-lesstof/formaat/weergaven/) boven een vraag (een
+tabel, grafiek of kaart), en een eigen ["Let op"-tekst](/eigen-lesstof/goede-vragen/#let-op-bij-een-bekende-fout) bij een bekende
+fout. Importeer je een module met die onderdelen en pas je daarna een vraag aan in de wizard, dan blijven ze bewaard.
+</Aside>
+
+## Een bestaand leerdoel als begin
+
+Met **Kopiëren** maak je een kopie van een leerdoel. Handig als je hetzelfde wilt voor een andere tafel of een andere lijst: pas
+de naam, de beschrijving en de vragen aan.
+
+## Hoort het bij de leerlijn?
+
+Een eigen leerdoel kan aansluiten op een leerdoel uit de leerlijn van de app. In een pakket noem je dat met `leerlijnCode`. De
+codes en namen staan in [leerlijncodes.csv](/eigen-lesstof/instructie/leerlijncodes.csv). Op
+[stofferblik.nl/leerdoelen](https://www.stofferblik.nl/leerdoelen) lees je per leerdoel wat een kind leert.

@@ -1,0 +1,81 @@
+---
+title: Goede vragen schrijven
+description: Zo schrijf je oefenvragen waar een kind echt van leert, met goede foute keuzes, hints, uitleg en een opbouw over drie niveaus.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Een kind leert het meest van een vraag die precies één ding oefent, waarbij een fout iets zegt over wat het nog niet snapt.
+Deze regels gelden in de wizard, in een bestand en voor je AI-hulp.
+
+## Eén vraag, één ding
+
+- **Toets één ding per vraag.** *"Hoeveel is 7 x 6?"* oefent de tafel. *"Sam heeft 7 zakjes met elk 6 knikkers en geeft er 5
+  weg. Hoeveel houdt hij over?"* oefent ook nog aftrekken en lezen. Dat hoort op niveau 3, niet op niveau 1.
+- **Schrijf op het niveau van de groep.** Korte zinnen, gewone woorden. Moeilijke woorden alleen als die het doel zijn.
+- **Het antwoord staat niet al in de vraag.** En de vorm van een keuze verraadt het antwoord niet: de goede keuze is niet steeds
+  de langste of de enige met een hoofdletter.
+
+## Foute keuzes die kinderen echt maken
+
+Bij meerkeuze zijn de foute keuzes net zo belangrijk als de goede. Een kind dat *"7 + 6"* rekent in plaats van *"7 x 6"*, kiest
+13. Staat 13 erbij, dan zie je die fout. Staan er alleen onzinnige getallen, dan kiest het kind de goede door weg te strepen.
+
+| Vraag | Goed | Goede foute keuzes | Waarom |
+|---|---|---|---|
+| 7 x 6 | 42 | 13, 36, 48 | 13 is optellen; 36 en 48 zijn een rij te weinig of te veel |
+| Hoe schrijf je het? | hond | hont | Het kind maakt het woord niet langer |
+| Hoofdstad van Spanje | Madrid | Barcelona, Lissabon | Grote stad in Spanje; hoofdstad van het buurland |
+
+Gebruik bij voorkeur **minstens 3 keuzes**. Bij twee keuzes is raden de helft van de keren goed.
+
+## Hulp: hints, uitleg en "Let op"
+
+Een kind dat vastloopt, moet verder kunnen zonder het antwoord te krijgen.
+
+- **Hints** (hoogstens 3) krijgt het kind een voor een. Begin met een duwtje, eindig bijna bij het antwoord:
+  *"Begin bij 5 x 6."*, dan *"5 x 6 = 30. Hoeveel komt erbij?"*
+- **Uitleg** ziet het kind na een fout antwoord. Leg de weg uit, niet alleen het antwoord: *"7 x 6 is 5 x 6 en nog 2 x 6:
+  30 + 12 = 42."*
+
+### "Let op" bij een bekende fout
+
+Bij meerkeuze, invullen en een getal kun je per fout antwoord een eigen tekst geven. Het kind krijgt dan uitleg die precies
+past bij wat het fout deed:
+
+```json def=vraag-getal
+{
+  "vraag": "Hoeveel is 7 x 6?",
+  "antwoord": 42,
+  "letOp": [{ "antwoord": 13, "tekst": "Je hebt 7 + 6 gedaan. 7 x 6 is 7 groepjes van 6." }]
+}
+```
+
+"Let op" kan alleen in een [pakketbestand](/eigen-lesstof/maken-als-bestand/).
+
+## Drie niveaus
+
+| Niveau | Het kind… | Goede oefenvormen |
+|---|---|---|
+| 1 Begrijpen | herkent en kiest, met hulp | meerkeuze, juist-onjuist, koppelen, met een [weergave](/eigen-lesstof/formaat/weergaven/) als steun |
+| 2 Zelfstandig | doet het zelf, zonder hulp | invullen, een getal, volgorde, de klok zetten |
+| 3 Toepassen | gebruikt het in een nieuwe situatie | verhaaltjessommen, een tekst met vragen, een kaart zonder namen |
+
+Een kind begint op het laagste niveau dat je maakt en gaat verder als het dat beheerst. Je hoeft niet alle niveaus te gebruiken.
+
+## Hoeveel vragen
+
+- **Minstens 5 per niveau.** Anders kun je het leerdoel niet publiceren.
+- **Liever 10 tot 20.** Een kind oefent in rondes; met meer vragen leert het de regel en niet het rijtje antwoorden.
+- **Wil je dat een kind elke vraag kent**, zoals bij een rijtje hoofdsteden, zet dan bij het niveau `volledigKennen` aan.
+
+<Aside type="tip">
+Op [stofferblik.nl](https://www.stofferblik.nl/waar-let-je-op-bij-oefenmateriaal) staat meer over waar je op let bij
+oefenmateriaal voor de basisschool.
+</Aside>
+
+## Wat er niet in hoort
+
+- **Namen van echte kinderen**, ook niet van je eigen kind of de klas.
+- **Teksten en plaatjes die je niet mag overnemen**, zoals bladzijden uit een lesmethode of een werkboek. Schrijf de stof in je
+  eigen woorden. Deel je een module met een link, dan bevestig je dat je de inhoud mag delen.
