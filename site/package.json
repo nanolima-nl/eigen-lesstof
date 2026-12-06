@@ -6,7 +6,7 @@
   "scripts": {
     "kopieer": "node scripts/kopieer.mjs",
     "dev": "npm run kopieer && astro dev",
-    "build": "npm run kopieer && astro build",
+    "build": "npm run kopieer && astro build && node scripts/sitemap-txt.mjs",
     "preview": "astro preview",
     "controleer": "node scripts/controleer.mjs"
   },
