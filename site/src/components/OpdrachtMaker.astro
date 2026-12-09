@@ -1,0 +1,217 @@
+---
+/**
+ * Maakt de opdracht voor een AI-hulp: de maker vult groep, onderwerp en wensen in, en krijgt een kant-en-klare opdracht met
+ * de link naar de instructie. Die kopieer je, of je opent hem meteen in een AI-hulp die een opdracht via de link accepteert.
+ *
+ * De links met ?q= zijn niet officieel gedocumenteerd en kunnen veranderen; getest volgens openbare bronnen in november 2026.
+ * Gemini en Copilot krijgen alleen een knop om de site te openen: daar plak je de opdracht zelf.
+ */
+const instructie = 'https://nanolima-nl.github.io/eigen-lesstof/instructie/ai-instructie.md';
+
+/** Per AI-hulp: de link met de opdracht erin ({q}), of zonder opdracht als de site die niet overneemt. */
+const hulpen: { naam: string; url: string; vult: boolean }[] = [
+    { naam: 'ChatGPT', url: 'https://chatgpt.com/?q={q}', vult: true },
+    { naam: 'Google AI-modus', url: 'https://www.google.com/search?udm=50&q={q}', vult: true },
+    { naam: 'Claude', url: 'https://claude.ai/new?q={q}', vult: true },
+    { naam: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/chat?q={q}', vult: true },
+    { naam: 'Gemini', url: 'https://gemini.google.com/app', vult: false },
+    { naam: 'Copilot', url: 'https://copilot.microsoft.com/', vult: false }
+];
+---
+
+<div class="opdracht-maker not-content" data-instructie={instructie}>
+    <div class="velden">
+        <label>
+            <span>Groep</span>
+            <select name="groep">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map(g => <option value={g} selected={g === 5}>Groep {g}</option>)}
+            </select>
+        </label>
+        <label class="breed">
+            <span>Onderwerp</span>
+            <input name="onderwerp" type="text" placeholder="bijvoorbeeld de tafels van 3 en 4" autocomplete="off" />
+        </label>
+        <label class="heel">
+            <span>Wensen <em>(niet verplicht)</em></span>
+            <textarea name="wensen" rows="3" placeholder="bijvoorbeeld: drie niveaus, ongeveer 10 vragen per niveau, een korte uitleg vooraf en verhaaltjessommen op niveau 3"></textarea>
+        </label>
+    </div>
+
+    <label class="heel">
+        <span>Je opdracht</span>
+        <textarea name="opdracht" rows="6" readonly></textarea>
+    </label>
+
+    <div class="knoppen">
+        <button type="button" class="kopieer">Opdracht kopiëren</button>
+        <span class="gekopieerd" aria-live="polite"></span>
+    </div>
+
+    <p class="uitleg">Of open de opdracht meteen in je AI-hulp:</p>
+    <div class="hulpen">
+        {hulpen.map(h => (
+            <a class="hulp" data-url={h.url} data-vult={String(h.vult)} href={h.url.replace('{q}', '')} target="_blank" rel="noopener">
+                {h.naam}{!h.vult && <small> (zelf plakken)</small>}
+            </a>
+        ))}
+    </div>
+    <p class="klein">
+        Bij Gemini en Copilot wordt de opdracht eerst gekopieerd; plak hem daar met Ctrl+V (op een telefoon: lang drukken en
+        Plakken). ChatGPT zonder account en Le Chat sturen de opdracht meteen. Lees hem daarom hierboven eerst na.
+    </p>
+</div>
+
+<script>
+    for (const maker of document.querySelectorAll<HTMLElement>('.opdracht-maker')) {
+        const instructie = maker.dataset.instructie!;
+        const groep = maker.querySelector<HTMLSelectElement>('[name=groep]')!;
+        const onderwerp = maker.querySelector<HTMLInputElement>('[name=onderwerp]')!;
+        const wensen = maker.querySelector<HTMLTextAreaElement>('[name=wensen]')!;
+        const opdracht = maker.querySelector<HTMLTextAreaElement>('[name=opdracht]')!;
+        const melding = maker.querySelector<HTMLElement>('.gekopieerd')!;
+
+        const tekst = () => {
+            const wat = onderwerp.value.trim() || '[vul hier het onderwerp in]';
+            const extra = wensen.value.trim();
+            return [
+                `Lees eerst de instructie op ${instructie} en volg die precies.`,
+                `Maak daarna lesstof voor Stofferblik: een module voor groep ${groep.value} over ${wat}.`,
+                extra ? `Mijn wensen: ${/[.!?]$/.test(extra) ? extra : extra + '.'}` : '',
+                'Geef het resultaat als één JSON-bestand dat ik kan downloaden. Kun je geen bestand maken, zet de JSON dan in één codeblok.'
+            ].filter(Boolean).join(' ');
+        };
+
+        const bijwerken = () => {
+            opdracht.value = tekst();
+            for (const a of maker.querySelectorAll<HTMLAnchorElement>('.hulp[data-vult=true]')) {
+                a.href = a.dataset.url!.replace('{q}', encodeURIComponent(opdracht.value));
+            }
+        };
+
+        const kopieer = async () => {
+            try {
+                await navigator.clipboard.writeText(opdracht.value);
+                melding.textContent = 'Gekopieerd.';
+            } catch {
+                opdracht.select();
+                melding.textContent = 'Selecteer de tekst en kopieer hem zelf.';
+            }
+            setTimeout(() => (melding.textContent = ''), 4000);
+        };
+
+        for (const veld of [groep, onderwerp, wensen]) veld.addEventListener('input', bijwerken);
+        maker.querySelector('.kopieer')!.addEventListener('click', kopieer);
+        for (const a of maker.querySelectorAll<HTMLAnchorElement>('.hulp[data-vult=false]')) a.addEventListener('click', kopieer);
+        bijwerken();
+    }
+</script>
+
+<style>
+    .opdracht-maker {
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 0.75rem;
+        background: var(--sl-color-bg-nav);
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .velden {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        gap: 0.9rem;
+    }
+
+    label {
+        display: grid;
+        gap: 0.3rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    label em {
+        font-weight: 400;
+        color: var(--sl-color-gray-3);
+    }
+
+    .heel {
+        grid-column: 1 / -1;
+    }
+
+    input, select, textarea {
+        font: inherit;
+        font-weight: 400;
+        padding: 0.5rem 0.6rem;
+        border: 1px solid var(--sl-color-gray-4);
+        border-radius: 0.5rem;
+        background: var(--sl-color-bg);
+        color: var(--sl-color-text);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    textarea[name=opdracht] {
+        background: var(--sl-color-accent-low);
+        resize: vertical;
+    }
+
+    .knoppen {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .kopieer {
+        font: inherit;
+        font-weight: 600;
+        padding: 0.55rem 1.1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: var(--sl-color-accent);
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .gekopieerd {
+        color: var(--sl-color-gray-3);
+    }
+
+    .uitleg {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .hulpen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .hulp {
+        padding: 0.45rem 0.9rem;
+        border: 1px solid var(--sl-color-accent);
+        border-radius: 999px;
+        color: var(--sl-color-accent-high);
+        text-decoration: none;
+        font-weight: 600;
+        background: var(--sl-color-bg);
+    }
+
+    .hulp small {
+        font-weight: 400;
+        color: var(--sl-color-gray-3);
+    }
+
+    .klein {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--sl-color-gray-3);
+    }
+
+    @media (max-width: 40rem) {
+        .velden {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -33,6 +33,7 @@ export default defineConfig({
                 { label: 'Maken', items: [
                     { label: 'In de app', slug: 'maken-in-de-app' },
                     { label: 'Met je eigen AI-hulp', slug: 'maken-met-ai' },
+                    { label: 'Per AI-hulp', slug: 'ai-hulpen' },
                     { label: 'Als bestand', slug: 'maken-als-bestand' },
                     { label: 'Goede vragen schrijven', slug: 'goede-vragen' }
                 ] },

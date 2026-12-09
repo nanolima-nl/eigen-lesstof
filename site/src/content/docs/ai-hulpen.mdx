@@ -1,0 +1,103 @@
+---
+title: Per AI-hulp
+description: Zo maak je lesstof voor Stofferblik met een gratis AI-hulp, zoals ChatGPT, Google AI-modus, Gemini, Copilot, Claude of Le Chat. Vul de opdracht in en open hem met één klik.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import OpdrachtMaker from '../../components/OpdrachtMaker.astro';
+
+Met een gratis AI-hulp maak je in een paar minuten een module. Je hoeft niets te kopiëren uit deze handleiding: vul hieronder
+in wat je wilt oefenen, en open de opdracht in de AI-hulp die je gebruikt. De opdracht bevat een link naar de
+[instructie](/eigen-lesstof/instructie/ai-instructie.md), zodat de AI weet hoe het bestand eruit moet zien.
+
+
+## Je opdracht
+
+<OpdrachtMaker />
+
+## Zo ziet het eruit
+
+<img
+    src="/eigen-lesstof/media/ai-hulp.gif"
+    width="800"
+    height="500"
+    alt="Animatie in drie stappen: de opdracht invullen op deze pagina, de AI-hulp maakt een JSON-bestand om te downloaden, en het bestand importeren bij de lesstof in Stofferblik"
+    style="border-radius: 0.75rem; border: 1px solid var(--sl-color-gray-5);"
+/>
+
+## Daarna
+
+<Steps>
+
+1. **Download het bestand** dat de AI maakt. Krijg je alleen tekst? Kopieer dan het codeblok (vaak met een knop rechtsboven
+   het blok) en sla het op als bestand met de extensie `.json`. Zie [Opslaan als .json](#opslaan-als-json).
+
+2. **Importeer het bestand** in de app bij je lesstof (op een computer, via [app.stofferblik.nl](https://app.stofferblik.nl/login)).
+   Je ziet eerst een voorbeeld en eventuele fouten.
+
+3. **Fouten?** Kies **Fouten kopiëren**, plak ze in hetzelfde gesprek en vraag: *"De app geeft deze fouten, verbeter het
+   bestand."*
+
+4. **Kijk de vragen na** bij **Proberen** voordat je kind ermee oefent. De app controleert de vorm, niet of een antwoord klopt.
+
+</Steps>
+
+## Per AI-hulp
+
+Alle AI-hulpen hieronder hebben een gratis versie. Ze veranderen vaak: werkt iets anders dan hier staat, dan geldt de
+[algemene aanpak](/eigen-lesstof/maken-met-ai/).
+
+### Google AI-modus
+
+Op [google.nl](https://www.google.nl) kies je **AI-modus** naast de zoekbalk, of je gebruikt de knop hierboven. Je kunt beginnen
+zonder account. De AI-modus leest de instructie via de link en kan het resultaat als JSON-bestand aanbieden.
+
+### ChatGPT
+
+[chatgpt.com](https://chatgpt.com) werkt ook zonder account. Met de knop hierboven staat je opdracht klaar. Ben je niet
+ingelogd, dan wordt de opdracht meteen verstuurd. Vraag om een download; anders kopieer je het codeblok.
+
+### Gemini
+
+[gemini.google.com](https://gemini.google.com/app) werkt met een Google-account. Gemini neemt geen opdracht over uit een link.
+De knop hierboven kopieert de opdracht daarom eerst; plak hem in het tekstvak van Gemini.
+
+### Microsoft Copilot
+
+[copilot.microsoft.com](https://copilot.microsoft.com) zit ook in Windows en Edge. Plak de opdracht zelf: de knop hierboven
+kopieert hem eerst.
+
+### Claude
+
+[claude.ai](https://claude.ai) werkt met een gratis account. Met de knop hierboven staat je opdracht klaar; je verstuurt hem
+zelf. Op een telefoon kan de opdracht wegvallen als je eerst moet inloggen. Kopieer hem dan en plak hem opnieuw.
+
+### Le Chat (Mistral)
+
+[Le Chat](https://chat.mistral.ai) is een Europese AI-hulp en werkt met een gratis account. Met de knop hierboven wordt de
+opdracht meteen verstuurd.
+
+<Aside type="tip" title="Kan je AI-hulp de link niet openen?">
+Sommige AI-hulpen openen geen links, of alleen als zoeken aan staat. Download dan de
+<a href="/eigen-lesstof/instructie/ai-instructie.md" download>instructie als bestand</a> en voeg die toe aan je bericht (vaak met
+een paperclip of een plusteken), samen met de opdracht.
+</Aside>
+
+<Aside type="caution" title="Bestand afgekapt?">
+Gratis versies stoppen soms halverwege een lang antwoord. Vraag dan *"Ga verder"*, of vraag om minder vragen of minder niveaus
+en maak de rest in een tweede module.
+</Aside>
+
+## Opslaan als .json
+
+Biedt je AI-hulp geen download aan:
+
+1. Kopieer het codeblok met de JSON.
+2. Open Kladblok (Windows) of Teksteditor (Mac; kies eerst **Opmaak > Maak platte tekst**).
+3. Plak de tekst en kies **Opslaan als**. Geef het bestand een naam die eindigt op `.json`, bijvoorbeeld `tafels.json`. Kies
+   in Kladblok bij **Opslaan als type** de optie **Alle bestanden**, anders wordt het `tafels.json.txt`.
+
+<Aside type="note" title="Je gegevens">
+Zet geen namen of gegevens van kinderen in je opdracht. De AI-hulp heeft ze niet nodig, en een gesprek met een AI-hulp wordt
+door die dienst bewaard.
+</Aside>
