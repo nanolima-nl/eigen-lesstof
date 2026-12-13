@@ -36,6 +36,10 @@ const hulpen: { naam: string; url: string; vult: boolean }[] = [
             <span>Wensen <em>(niet verplicht)</em></span>
             <textarea name="wensen" rows="3" placeholder="bijvoorbeeld: drie niveaus, ongeveer 10 vragen per niveau, een korte uitleg vooraf en verhaaltjessommen op niveau 3"></textarea>
         </label>
+        <label class="heel vinkje">
+            <input name="tekenen" type="checkbox" />
+            <span>Ook eigen plaatjes laten tekenen, in de <a href="/eigen-lesstof/formaat/tekenstijl/">tekenstijl</a> van de app <em>(niet verplicht; kijk ze zelf na)</em></span>
+        </label>
     </div>
 
     <label class="heel">
@@ -68,6 +72,7 @@ const hulpen: { naam: string; url: string; vult: boolean }[] = [
         const groep = maker.querySelector<HTMLSelectElement>('[name=groep]')!;
         const onderwerp = maker.querySelector<HTMLInputElement>('[name=onderwerp]')!;
         const wensen = maker.querySelector<HTMLTextAreaElement>('[name=wensen]')!;
+        const tekenen = maker.querySelector<HTMLInputElement>('[name=tekenen]')!;
         const opdracht = maker.querySelector<HTMLTextAreaElement>('[name=opdracht]')!;
         const melding = maker.querySelector<HTMLElement>('.gekopieerd')!;
 
@@ -78,6 +83,8 @@ const hulpen: { naam: string; url: string; vult: boolean }[] = [
                 `Lees eerst de instructie op ${instructie} en volg die precies.`,
                 `Maak daarna lesstof voor Stofferblik: een module voor groep ${groep.value} over ${wat}.`,
                 extra ? `Mijn wensen: ${/[.!?]$/.test(extra) ? extra : extra + '.'}` : '',
+                // Gelijk houden met DRAWINGS_SENTENCE in de app (frontend/src/lib/ai-prompt.ts).
+                tekenen.checked ? 'Teken ook eigen plaatjes waar ze echt helpen en die niet in de plaatjesbank van de app staan: als SVG in een beeldbank, in de tekenstijl op https://nanolima-nl.github.io/eigen-lesstof/instructie/tekenstijl.md.' : '',
                 'Geef het resultaat als één JSON-bestand dat ik kan downloaden. Kun je geen bestand maken, zet de JSON dan in één codeblok.'
             ].filter(Boolean).join(' ');
         };
@@ -101,6 +108,7 @@ const hulpen: { naam: string; url: string; vult: boolean }[] = [
         };
 
         for (const veld of [groep, onderwerp, wensen]) veld.addEventListener('input', bijwerken);
+        tekenen.addEventListener('change', bijwerken);
         maker.querySelector('.kopieer')!.addEventListener('click', kopieer);
         for (const a of maker.querySelectorAll<HTMLAnchorElement>('.hulp[data-vult=false]')) a.addEventListener('click', kopieer);
         bijwerken();
@@ -138,6 +146,18 @@ const hulpen: { naam: string; url: string; vult: boolean }[] = [
 
     .heel {
         grid-column: 1 / -1;
+    }
+
+    .vinkje {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-weight: 400;
+    }
+
+    .vinkje input {
+        width: auto;
+        margin-top: 0.25em;
     }
 
     input, select, textarea {

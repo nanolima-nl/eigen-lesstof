@@ -25,7 +25,9 @@ terug en verbeter je het bestand.
 
 Verplicht: `formaat` (altijd `nano-pakket`), `versie` (altijd `1`), `naam` (hoogstens 100 tekens) en `leerdoelen` (minstens één).
 Optioneel: `beschrijving`, `bron`, `indelingen`, `woordenlijsten`, `beeldbanken` en `toetsen`.
-Plaatjes kun je als AI niet betrouwbaar maken: laat `beeldbanken` weg, tenzij de maker zelf bestanden aanlevert.
+Plaatjes kun je als AI niet betrouwbaar maken: laat `beeldbanken` weg, tenzij de maker zelf bestanden aanlevert of je uitdrukkelijk vraagt plaatjes te tekenen.
+Kies liever een plaatje uit de plaatjesbank van de app (weergave `plaatjes` of `rooster`, zie "Weergaven").
+Vraagt de maker toch om eigen tekeningen? Teken dan eenvoudige SVG's in de stijl van de app, volgens https://nanolima-nl.github.io/eigen-lesstof/instructie/tekenstijl.md, en zeg erbij dat de maker elk plaatje zelf moet nakijken.
 
 ## Voorbeeld
 

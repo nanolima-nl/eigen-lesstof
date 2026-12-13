@@ -46,6 +46,7 @@ export default defineConfig({
                     { label: 'Uitleg vooraf', slug: 'formaat/uitleg' },
                     { label: 'Woordenlijsten', slug: 'formaat/woordenlijsten' },
                     { label: 'Beeldbanken', slug: 'formaat/beeldbanken' },
+                    { label: 'Tekenstijl (optioneel)', slug: 'formaat/tekenstijl' },
                     { label: 'Toetsen', slug: 'formaat/toetsen' },
                     { label: 'JSON Schema', slug: 'formaat/schema' }
                 ] },
