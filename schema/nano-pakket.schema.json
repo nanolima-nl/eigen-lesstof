@@ -1121,7 +1121,24 @@
             "turven",
             "klok",
             "hoek",
-            "kaart"
+            "kaart",
+            "geld",
+            "liniaal",
+            "maatbeker",
+            "weegschaal",
+            "thermometer",
+            "kalender",
+            "rekenrek",
+            "getallenlijn",
+            "blokken",
+            "breuk",
+            "rooster",
+            "bouwsel",
+            "aanzicht",
+            "figuur",
+            "uitslag",
+            "beeldgrafiek",
+            "plaatjes"
           ]
         }
       },
@@ -1681,6 +1698,9 @@
               ],
               "description": "Een ondergrond uit de app."
             },
+            "uitsnede": {
+              "$ref": "#/$defs/uitsnede"
+            },
             "markeer": {
               "type": "array",
               "items": {
@@ -1692,8 +1712,876 @@
               "const": "kaart"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "stukken"
+          ],
+          "properties": {
+            "stukken": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(€(1|2|5|10|20|50|100)|(1|2|5|10|20|50) cent)$"
+              },
+              "minItems": 1,
+              "maxItems": 20,
+              "description": "Munten en biljetten: \"€20\", \"€2\", \"50 cent\"."
+            },
+            "soort": {
+              "const": "geld"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "tot",
+            "lengte"
+          ],
+          "properties": {
+            "tot": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Lengte van de liniaal in cm."
+            },
+            "lengte": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Lengte van het potlood in cm, ook 7.5."
+            },
+            "begin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Waar het potlood begint, in cm."
+            },
+            "soort": {
+              "const": "liniaal"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "max",
+            "stap",
+            "inhoud"
+          ],
+          "properties": {
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "description": "ml"
+            },
+            "stap": {
+              "type": "number",
+              "minimum": 0,
+              "description": "ml per streepje met een getal; hoogstens 20 stappen."
+            },
+            "inhoud": {
+              "type": "number",
+              "minimum": 0,
+              "description": "ml"
+            },
+            "soort": {
+              "const": "maatbeker"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "max",
+            "stap",
+            "gewicht"
+          ],
+          "properties": {
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "description": "gram"
+            },
+            "stap": {
+              "type": "number",
+              "minimum": 0,
+              "description": "gram per streepje; hoogstens 20 stappen."
+            },
+            "gewicht": {
+              "type": "number",
+              "minimum": 0,
+              "description": "gram"
+            },
+            "soort": {
+              "const": "weegschaal"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "min",
+            "max",
+            "temperatuur"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer",
+              "description": "Hoogstens 60 graden boven min."
+            },
+            "temperatuur": {
+              "type": "number"
+            },
+            "soort": {
+              "const": "thermometer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "jaar",
+            "maand"
+          ],
+          "properties": {
+            "jaar": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2100
+            },
+            "maand": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "dagen": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31
+              },
+              "description": "Dagen die geel zijn."
+            },
+            "soort": {
+              "const": "kalender"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "boven",
+            "onder"
+          ],
+          "properties": {
+            "boven": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Kralen links op de bovenste rij."
+            },
+            "onder": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Kralen links op de onderste rij."
+            },
+            "soort": {
+              "const": "rekenrek"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort"
+          ],
+          "properties": {
+            "van": {
+              "type": "number"
+            },
+            "tot": {
+              "type": "number"
+            },
+            "stap": {
+              "type": "number",
+              "description": "Getal bij elk lang streepje; hoogstens 20 stappen."
+            },
+            "tussen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Korte streepjes per stap."
+            },
+            "pijl": {
+              "type": "number",
+              "description": "Getal waar de pijl staat."
+            },
+            "sprongen": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 8,
+              "description": "Lege getallenlijn: waar je begint en waar elke sprong eindigt."
+            },
+            "vraag": {
+              "type": "number",
+              "description": "Een getal uit sprongen dat een vraagteken krijgt."
+            },
+            "soort": {
+              "const": "getallenlijn"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort"
+          ],
+          "properties": {
+            "honderdtallen": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "tientallen": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "eenheden": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "soort": {
+              "const": "blokken"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "vorm"
+          ],
+          "properties": {
+            "vorm": {
+              "enum": [
+                "cirkel",
+                "strook",
+                "reep"
+              ]
+            },
+            "delen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24,
+              "description": "Bij cirkel en strook."
+            },
+            "gekleurd": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24,
+              "description": "Bij cirkel en strook."
+            },
+            "rijen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "description": "Bij een reep."
+            },
+            "kolommen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Bij een reep."
+            },
+            "opgegeten": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 48,
+              "description": "Stukjes die van de reep weg zijn."
+            },
+            "soort": {
+              "const": "breuk"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "kolommen",
+            "rijen"
+          ],
+          "properties": {
+            "kolommen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "rijen": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "assen": {
+              "enum": [
+                "letters",
+                "geen"
+              ],
+              "description": "Letters boven en getallen opzij (standaard)."
+            },
+            "plaatjes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "plaatje",
+                  "vak"
+                ],
+                "properties": {
+                  "plaatje": {
+                    "$ref": "#/$defs/plaatje"
+                  },
+                  "vak": {
+                    "type": "string",
+                    "pattern": "^[A-J][1-8]$",
+                    "description": "Kolomletter en rijnummer, zoals B2."
+                  }
+                }
+              }
+            },
+            "soort": {
+              "const": "rooster"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "hoogtes"
+          ],
+          "properties": {
+            "hoogtes": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "minItems": 1,
+                "maxItems": 4
+              },
+              "minItems": 1,
+              "maxItems": 4,
+              "description": "Rijen van achter naar voor; per vakje hoeveel blokjes hoog."
+            },
+            "soort": {
+              "const": "bouwsel"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "hoogtes"
+          ],
+          "properties": {
+            "hoogtes": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "description": "Kolommen van links naar rechts."
+            },
+            "soort": {
+              "const": "aanzicht"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "vorm"
+          ],
+          "properties": {
+            "vorm": {
+              "enum": [
+                "kubus",
+                "balk",
+                "cilinder",
+                "piramide",
+                "bol",
+                "kegel"
+              ]
+            },
+            "soort": {
+              "const": "figuur"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "vlakken"
+          ],
+          "properties": {
+            "vlakken": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "[kolom, rij]"
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "getallen": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "description": "Eén per vlak, in dezelfde volgorde."
+            },
+            "soort": {
+              "const": "uitslag"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort",
+            "rijen",
+            "per"
+          ],
+          "properties": {
+            "rijen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "naam",
+                  "waarde"
+                ],
+                "properties": {
+                  "naam": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "waarde": {
+                    "type": "number"
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 8,
+              "description": "Hele of halve appels."
+            },
+            "per": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Zoveel betekent één appel."
+            },
+            "wat": {
+              "type": "string",
+              "description": "Wat er geteld is, bijvoorbeeld boeken."
+            },
+            "soort": {
+              "const": "beeldgrafiek"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "soort"
+          ],
+          "properties": {
+            "plaatjes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/plaatje"
+              },
+              "minItems": 1,
+              "maxItems": 30,
+              "description": "Een rij plaatjes; met aantal één plaatje dat zo vaak staat."
+            },
+            "aantal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "groepjes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "plaatje",
+                  "aantal"
+                ],
+                "properties": {
+                  "plaatje": {
+                    "$ref": "#/$defs/plaatje"
+                  },
+                  "aantal": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 10,
+              "description": "In plaats van plaatjes: groepjes naast elkaar."
+            },
+            "soort": {
+              "const": "plaatjes"
+            }
+          }
         }
       ]
+    },
+    "plaatje": {
+      "enum": [
+        "aap",
+        "aardappel",
+        "aardbei",
+        "ananas",
+        "appel",
+        "auto",
+        "baby",
+        "bad",
+        "badpak",
+        "bal",
+        "ballon",
+        "banaan",
+        "bank",
+        "bankgebouw",
+        "bed",
+        "beek",
+        "beer",
+        "bel",
+        "berg",
+        "bezem",
+        "bij",
+        "blad",
+        "bliksem",
+        "bloem",
+        "boek",
+        "boeket",
+        "boom",
+        "boot",
+        "bord",
+        "boterham",
+        "bouwkraan",
+        "brand",
+        "brandweerauto",
+        "brief",
+        "brievenbus",
+        "bril",
+        "broek",
+        "brood",
+        "brug",
+        "bureau",
+        "bus",
+        "bushalte",
+        "cactus",
+        "cadeau",
+        "camera",
+        "cavia",
+        "chocola",
+        "circustent",
+        "citroen",
+        "cocon",
+        "cola",
+        "computer",
+        "computermuis",
+        "cowboy",
+        "deur",
+        "dinosaurus",
+        "draak",
+        "drank",
+        "druif",
+        "duikbril",
+        "duim",
+        "eend",
+        "eenhoorn",
+        "ei",
+        "emmer",
+        "envelop",
+        "fiets",
+        "fles",
+        "fontein",
+        "geit",
+        "gieter",
+        "giraf",
+        "gitaar",
+        "gracht",
+        "gras",
+        "hamer",
+        "hand",
+        "handdoek",
+        "handschoen",
+        "hart",
+        "heks",
+        "helikopter",
+        "herfst",
+        "hert",
+        "hond",
+        "horloge",
+        "houtblok",
+        "huis",
+        "hut",
+        "ijs",
+        "ijsbeer",
+        "ijsblokje",
+        "jas",
+        "kaars",
+        "kaartje",
+        "kaas",
+        "kangoeroe",
+        "kast",
+        "kasteel",
+        "kat",
+        "kerk",
+        "kers",
+        "kerstboom",
+        "kiemplantje",
+        "kikker",
+        "kind",
+        "kip",
+        "klok",
+        "klokhuis",
+        "knie",
+        "knuffelbeer",
+        "koe",
+        "koekenpan",
+        "koekje",
+        "koffer",
+        "kok",
+        "kom",
+        "konijn",
+        "koning",
+        "kopje",
+        "kortebroek",
+        "kraan",
+        "krab",
+        "krant",
+        "kreeft",
+        "krokodil",
+        "kroon",
+        "kuiken",
+        "kwast",
+        "laars",
+        "ladder",
+        "lamp",
+        "leeuw",
+        "lepel",
+        "liniaal",
+        "maan",
+        "medaille",
+        "melk",
+        "mes",
+        "microfoon",
+        "moersleutel",
+        "muis",
+        "munt",
+        "muur",
+        "muzieknoot",
+        "neus",
+        "noot",
+        "onweer",
+        "oog",
+        "oor",
+        "paard",
+        "palet",
+        "palmboom",
+        "pannenkoek",
+        "papier",
+        "paraplu",
+        "parkbank",
+        "pauw",
+        "peer",
+        "pen",
+        "pet",
+        "piano",
+        "pinda",
+        "pizza",
+        "plank",
+        "plant",
+        "plas",
+        "pleister",
+        "politie",
+        "pompoen",
+        "pop",
+        "potlood",
+        "prins",
+        "pyjama",
+        "raam",
+        "raket",
+        "regen",
+        "regenboog",
+        "reus",
+        "reuzenrad",
+        "ring",
+        "robot",
+        "roos",
+        "rugzak",
+        "rups",
+        "schaap",
+        "schaar",
+        "schelp",
+        "schilderij",
+        "schip",
+        "schoen",
+        "school",
+        "schrift",
+        "schroef",
+        "sinaasappel",
+        "sjaal",
+        "slak",
+        "slang",
+        "sleutel",
+        "slinger",
+        "slot",
+        "slurf",
+        "sneeuw",
+        "sneeuwbal",
+        "sneeuwpop",
+        "snoep",
+        "sok",
+        "speeltuin",
+        "spelcomputer",
+        "spiegel",
+        "spin",
+        "spons",
+        "station",
+        "stekker",
+        "ster",
+        "stift",
+        "stoel",
+        "storm",
+        "straat",
+        "strand",
+        "strik",
+        "taart",
+        "tand",
+        "tandenborstel",
+        "tas",
+        "taxi",
+        "telefoon",
+        "televisie",
+        "tent",
+        "theater",
+        "thee",
+        "thermometer",
+        "tijger",
+        "tomaat",
+        "tong",
+        "touw",
+        "tram",
+        "trein",
+        "trom",
+        "tulp",
+        "ui",
+        "uil",
+        "vaas",
+        "varken",
+        "verkeerslicht",
+        "vijver",
+        "vink",
+        "vis",
+        "vlag",
+        "vlieger",
+        "vliegtuig",
+        "vlinder",
+        "voet",
+        "voetbalschoen",
+        "vork",
+        "vos",
+        "vuur",
+        "watermeloen",
+        "wiel",
+        "winkel",
+        "wolf",
+        "wolk",
+        "worm",
+        "worst",
+        "wortel",
+        "zaadje",
+        "zaklamp",
+        "zebra",
+        "zebrapad",
+        "zee",
+        "zeehond",
+        "ziekenhuis",
+        "zon",
+        "zonnebloem",
+        "zonnebril",
+        "zonsopgang",
+        "zwaan",
+        "zwembad"
+      ],
+      "description": "Een plaatje uit de plaatjesbank van de app."
     },
     "markering": {
       "type": "object",
@@ -1709,6 +2597,7 @@
             "plaats",
             "land",
             "provincie",
+            "gebied",
             "meer",
             "zee",
             "rivier"
@@ -1728,6 +2617,17 @@
           "description": "Lengtegraad."
         }
       }
+    },
+    "uitsnede": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Zoomt in: een lijst van vier getallen: zuid, west, noord, oost (graden), bijvoorbeeld [51.7, 4.95, 52.85, 7.1]."
     },
     "stip": {
       "type": "object",
@@ -2457,6 +3357,9 @@
           "type": "string",
           "maxLength": 500,
           "description": "Bijvoorbeeld europa, benelux of een landcode zoals FR."
+        },
+        "uitsnede": {
+          "$ref": "#/$defs/uitsnede"
         },
         "stippen": {
           "type": "array",

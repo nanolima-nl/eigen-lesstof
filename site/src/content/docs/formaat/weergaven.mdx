@@ -1,6 +1,6 @@
 ---
 title: Weergaven
-description: Tabellen, grafieken, een klok, een hoek of een landkaart boven een vraag. De app tekent ze zelf uit de getallen in je pakket.
+description: Tabellen, grafieken, geld, meetinstrumenten, getalbeelden, ruimtefiguren, plaatjes of een landkaart boven een vraag. De app tekent ze zelf uit de getallen in je pakket.
 ---
 
 Een vraag kan één `weergave` hebben: iets wat boven de vraag staat. Je geeft alleen de getallen of de tekst; de app tekent het
@@ -21,6 +21,23 @@ leesteksten. Je maakt ze in een [pakketbestand](/eigen-lesstof/maken-als-bestand
 | `klok` | `tijd`: `"2:15"` | Uren 0 tot en met 23 |
 | `hoek` | `graden`, optioneel `gradenboog`, `vanaf` of `draaiing` | 1 tot en met 359; met gradenboog tot en met 180 |
 | `kaart` | `ondergrond`, `markeer` | Zie [Kaarten](/eigen-lesstof/formaat/kaarten/) |
+| `geld` | `stukken`: `["€20", "€2", "50 cent"]` | Munten 1 cent tot en met €2, biljetten €5 tot en met €100; hoogstens 20 |
+| `liniaal` | `tot` (cm), `lengte` van het potlood, optioneel `begin` | `tot` 1 tot en met 30 |
+| `maatbeker` | `max`, `stap`, `inhoud` (ml) | Hoogstens 20 stappen |
+| `weegschaal` | `max`, `stap`, `gewicht` (gram) | Hoogstens 20 stappen |
+| `thermometer` | `min`, `max`, `temperatuur` | Hoogstens 60 graden van min tot max |
+| `kalender` | `jaar`, `maand`, optioneel `dagen` (geel) | |
+| `rekenrek` | `boven`, `onder`: kralen links | 0 tot en met 10 |
+| `getallenlijn` | `van`, `tot`, `stap`, optioneel `tussen` en `pijl`; of leeg met `sprongen` en `vraag` | Hoogstens 20 stappen |
+| `blokken` | `honderdtallen`, `tientallen`, `eenheden` | 0 tot en met 20 elk |
+| `breuk` | `vorm` (`cirkel` of `strook`) met `delen` en `gekleurd`; of `reep` met `rijen`, `kolommen`, `opgegeten` | Hoogstens 24 delen |
+| `rooster` | `kolommen`, `rijen`, optioneel `assen` en `plaatjes` | 10 kolommen, 8 rijen |
+| `bouwsel` | `hoogtes`: rijen van achter naar voor | 4 bij 4, hoogstens 4 hoog |
+| `aanzicht` | `hoogtes` | 6 kolommen, hoogstens 5 hoog |
+| `figuur` | `vorm` | `kubus`, `balk`, `cilinder`, `piramide`, `bol`, `kegel` |
+| `uitslag` | `vlakken`: `[kolom, rij]`, optioneel `getallen` | Hoogstens 12 vlakken |
+| `beeldgrafiek` | `rijen`, `per`, optioneel `wat` | Hele of halve appels |
+| `plaatjes` | `plaatjes`, optioneel `aantal`; of `groepjes` | Hoogstens 30, uit de plaatjesbank |
 
 ## Voorbeelden
 
@@ -95,6 +112,108 @@ Kaart met een gekleurd land:
 ```json def=weergave
 { "soort": "kaart", "ondergrond": "europa", "markeer": [{ "soort": "land", "lat": 46.8, "lon": 8.2 }] }
 ```
+
+Geld, als munten en biljetten:
+
+```json def=weergave
+{ "soort": "geld", "stukken": ["€20", "€2", "50 cent"] }
+```
+
+Meetinstrumenten om af te lezen. Het antwoord staat niet als getal in beeld: het kind leest af aan de streepjes.
+
+```json def=weergave
+{ "soort": "liniaal", "tot": 10, "lengte": 7.5 }
+```
+
+```json def=weergave
+{ "soort": "maatbeker", "max": 1000, "stap": 100, "inhoud": 350 }
+```
+
+```json def=weergave
+{ "soort": "weegschaal", "max": 2000, "stap": 100, "gewicht": 1400 }
+```
+
+```json def=weergave
+{ "soort": "thermometer", "min": -10, "max": 40, "temperatuur": 18 }
+```
+
+```json def=weergave
+{ "soort": "kalender", "jaar": 2027, "maand": 3, "dagen": [12, 25] }
+```
+
+Getalbeelden: rekenrek, getallenlijn (met een pijl, of leeg met sprongen), blokken en breuken.
+
+```json def=weergave
+{ "soort": "rekenrek", "boven": 7, "onder": 5 }
+```
+
+```json def=weergave
+{ "soort": "getallenlijn", "van": 0, "tot": 100, "stap": 10, "tussen": 5, "pijl": 35 }
+```
+
+```json def=weergave
+{ "soort": "getallenlijn", "sprongen": [27, 30, 40, 45], "vraag": 45 }
+```
+
+```json def=weergave
+{ "soort": "blokken", "honderdtallen": 2, "tientallen": 3, "eenheden": 4 }
+```
+
+```json def=weergave
+{ "soort": "breuk", "vorm": "cirkel", "delen": 8, "gekleurd": 3 }
+```
+
+```json def=weergave
+{ "soort": "breuk", "vorm": "reep", "rijen": 2, "kolommen": 4, "opgegeten": 3 }
+```
+
+Ruimte: een plattegrond met plaatjes, een bouwsel van blokjes, een aanzicht, een figuur, een uitslag en een beeldgrafiek.
+
+```json def=weergave
+{ "soort": "rooster", "kolommen": 5, "rijen": 5, "plaatjes": [{ "plaatje": "boom", "vak": "B2" }, { "plaatje": "school", "vak": "E4" }] }
+```
+
+```json def=weergave
+{ "soort": "bouwsel", "hoogtes": [[1, 2, 1], [0, 1, 3]] }
+```
+
+```json def=weergave
+{ "soort": "aanzicht", "hoogtes": [1, 2, 3] }
+```
+
+```json def=weergave
+{ "soort": "figuur", "vorm": "kegel" }
+```
+
+```json def=weergave
+{ "soort": "uitslag", "vlakken": [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], "getallen": [1, 2, 3, 4, 5, 6] }
+```
+
+```json def=weergave
+{ "soort": "beeldgrafiek", "rijen": [{ "naam": "ma", "waarde": 6 }, { "naam": "di", "waarde": 3 }], "per": 2, "wat": "boeken" }
+```
+
+Plaatjes: een rij, één plaatje een paar keer, of groepjes om te tellen.
+
+```json def=weergave
+{ "soort": "plaatjes", "plaatjes": ["peer", "appel", "banaan"] }
+```
+
+```json def=weergave
+{ "soort": "plaatjes", "plaatjes": ["appel"], "aantal": 7 }
+```
+
+```json def=weergave
+{ "soort": "plaatjes", "groepjes": [{ "plaatje": "appel", "aantal": 4 }, { "plaatje": "appel", "aantal": 4 }, { "plaatje": "appel", "aantal": 4 }] }
+```
+
+## Plaatjes uit de app
+
+`plaatjes` en `rooster` gebruiken de plaatjesbank van de app: getekende plaatjes in één stijl. Je kiest ze bij naam; een andere
+naam geeft een fout. Een eigen plaatje kan via een [beeldbank](/eigen-lesstof/formaat/beeldbanken/) en de weergave `afbeelding`.
+De namen staan ook in het schema, bij `plaatje`.
+
+`aap`, `aardappel`, `aardbei`, `ananas`, `appel`, `auto`, `baby`, `bad`, `badpak`, `bal`, `ballon`, `banaan`, `bank`, `bankgebouw`, `bed`, `beek`, `beer`, `bel`, `berg`, `bezem`, `bij`, `blad`, `bliksem`, `bloem`, `boek`, `boeket`, `boom`, `boot`, `bord`, `boterham`, `bouwkraan`, `brand`, `brandweerauto`, `brief`, `brievenbus`, `bril`, `broek`, `brood`, `brug`, `bureau`, `bus`, `bushalte`, `cactus`, `cadeau`, `camera`, `cavia`, `chocola`, `circustent`, `citroen`, `cocon`, `cola`, `computer`, `computermuis`, `cowboy`, `deur`, `dinosaurus`, `draak`, `drank`, `druif`, `duikbril`, `duim`, `eend`, `eenhoorn`, `ei`, `emmer`, `envelop`, `fiets`, `fles`, `fontein`, `geit`, `gieter`, `giraf`, `gitaar`, `gracht`, `gras`, `hamer`, `hand`, `handdoek`, `handschoen`, `hart`, `heks`, `helikopter`, `herfst`, `hert`, `hond`, `horloge`, `houtblok`, `huis`, `hut`, `ijs`, `ijsbeer`, `ijsblokje`, `jas`, `kaars`, `kaartje`, `kaas`, `kangoeroe`, `kast`, `kasteel`, `kat`, `kerk`, `kers`, `kerstboom`, `kiemplantje`, `kikker`, `kind`, `kip`, `klok`, `klokhuis`, `knie`, `knuffelbeer`, `koe`, `koekenpan`, `koekje`, `koffer`, `kok`, `kom`, `konijn`, `koning`, `kopje`, `kortebroek`, `kraan`, `krab`, `krant`, `kreeft`, `krokodil`, `kroon`, `kuiken`, `kwast`, `laars`, `ladder`, `lamp`, `leeuw`, `lepel`, `liniaal`, `maan`, `medaille`, `melk`, `mes`, `microfoon`, `moersleutel`, `muis`, `munt`, `muur`, `muzieknoot`, `neus`, `noot`, `onweer`, `oog`, `oor`, `paard`, `palet`, `palmboom`, `pannenkoek`, `papier`, `paraplu`, `parkbank`, `pauw`, `peer`, `pen`, `pet`, `piano`, `pinda`, `pizza`, `plank`, `plant`, `plas`, `pleister`, `politie`, `pompoen`, `pop`, `potlood`, `prins`, `pyjama`, `raam`, `raket`, `regen`, `regenboog`, `reus`, `reuzenrad`, `ring`, `robot`, `roos`, `rugzak`, `rups`, `schaap`, `schaar`, `schelp`, `schilderij`, `schip`, `schoen`, `school`, `schrift`, `schroef`, `sinaasappel`, `sjaal`, `slak`, `slang`, `sleutel`, `slinger`, `slot`, `slurf`, `sneeuw`, `sneeuwbal`, `sneeuwpop`, `snoep`, `sok`, `speeltuin`, `spelcomputer`, `spiegel`, `spin`, `spons`, `station`, `stekker`, `ster`, `stift`, `stoel`, `storm`, `straat`, `strand`, `strik`, `taart`, `tand`, `tandenborstel`, `tas`, `taxi`, `telefoon`, `televisie`, `tent`, `theater`, `thee`, `thermometer`, `tijger`, `tomaat`, `tong`, `touw`, `tram`, `trein`, `trom`, `tulp`, `ui`, `uil`, `vaas`, `varken`, `verkeerslicht`, `vijver`, `vink`, `vis`, `vlag`, `vlieger`, `vliegtuig`, `vlinder`, `voet`, `voetbalschoen`, `vork`, `vos`, `vuur`, `watermeloen`, `wiel`, `winkel`, `wolf`, `wolk`, `worm`, `worst`, `wortel`, `zaadje`, `zaklamp`, `zebra`, `zebrapad`, `zee`, `zeehond`, `ziekenhuis`, `zon`, `zonnebloem`, `zonnebril`, `zonsopgang`, `zwaan`, `zwembad`
 
 ## In een vraag
 

@@ -156,15 +156,36 @@ Een vraag heeft hoogstens één `weergave`, met `soort`:
 | `turven` | `aantal` (1 tot en met 60) |
 | `klok` | `tijd`: `"3:30"` |
 | `hoek` | `graden`, optioneel `gradenboog` (true), `vanaf` (`rechts` of `links`, bij een gradenboog) of `draaiing` (zonder gradenboog) |
-| `kaart` | `ondergrond` en `markeer`, zie hieronder |
+| `kaart` | `ondergrond` en `markeer`, optioneel `uitsnede`, zie hieronder |
+| `geld` | `stukken`: `["€20", "€2", "50 cent"]`; munten 1 cent tot en met €2, biljetten €5 tot en met €100 |
+| `liniaal` | `tot` (cm, 1 tot en met 30), `lengte` van het potlood (ook 7.5), optioneel `begin` |
+| `maatbeker` | `max`, `stap`, `inhoud` (ml); hoogstens 20 stappen |
+| `weegschaal` | `max`, `stap`, `gewicht` (gram); hoogstens 20 stappen |
+| `thermometer` | `min`, `max` (hoogstens 60 uit elkaar), `temperatuur` |
+| `kalender` | `jaar`, `maand`, optioneel `dagen` (geel) |
+| `rekenrek` | `boven`, `onder`: kralen links, 0 tot en met 10 |
+| `getallenlijn` | `van`, `tot`, `stap`, optioneel `tussen` (korte streepjes) en `pijl`; of een lege lijn: `sprongen` (`[27, 30, 40, 45]`) met optioneel `vraag` |
+| `blokken` | `honderdtallen`, `tientallen`, `eenheden` |
+| `breuk` | `vorm` `cirkel` of `strook` met `delen` en `gekleurd`; of `reep` met `rijen`, `kolommen` en `opgegeten` |
+| `rooster` | `kolommen` (tot 10), `rijen` (tot 8), optioneel `assen` (`letters` of `geen`) en `plaatjes`: `[{ "plaatje": "boom", "vak": "B2" }]` |
+| `bouwsel` | `hoogtes`: rijen van achter naar voor, `[[1, 2], [0, 3]]` |
+| `aanzicht` | `hoogtes`: `[1, 2, 3]` |
+| `figuur` | `vorm`: `kubus`, `balk`, `cilinder`, `piramide`, `bol`, `kegel` |
+| `uitslag` | `vlakken`: `[[1, 0], [0, 1], [1, 1]]` (kolom, rij), optioneel `getallen` (één per vlak) |
+| `beeldgrafiek` | `rijen`: `[{ "naam": "ma", "waarde": 6 }]`, `per` (één appel), optioneel `wat` |
+| `plaatjes` | `plaatjes`: `["appel", "peer"]` (een rij), met `aantal` één plaatje zo vaak (`["appel"]`, `7`); of `groepjes`: `[{ "plaatje": "appel", "aantal": 4 }]`. Hoogstens 30 |
+
+Een plaatje (`plaatjes`, `rooster`) kies je uit de plaatjesbank van de app: aap, aardappel, aardbei, ananas, appel, auto, baby, bad, badpak, bal, ballon, banaan, bank, bankgebouw, bed, beek, beer, bel, berg, bezem, bij, blad, bliksem, bloem, boek, boeket, boom, boot, bord, boterham, bouwkraan, brand, brandweerauto, brief, brievenbus, bril, broek, brood, brug, bureau, bus, bushalte, cactus, cadeau, camera, cavia, chocola, circustent, citroen, cocon, cola, computer, computermuis, cowboy, deur, dinosaurus, draak, drank, druif, duikbril, duim, eend, eenhoorn, ei, emmer, envelop, fiets, fles, fontein, geit, gieter, giraf, gitaar, gracht, gras, hamer, hand, handdoek, handschoen, hart, heks, helikopter, herfst, hert, hond, horloge, houtblok, huis, hut, ijs, ijsbeer, ijsblokje, jas, kaars, kaartje, kaas, kangoeroe, kast, kasteel, kat, kerk, kers, kerstboom, kiemplantje, kikker, kind, kip, klok, klokhuis, knie, knuffelbeer, koe, koekenpan, koekje, koffer, kok, kom, konijn, koning, kopje, kortebroek, kraan, krab, krant, kreeft, krokodil, kroon, kuiken, kwast, laars, ladder, lamp, leeuw, lepel, liniaal, maan, medaille, melk, mes, microfoon, moersleutel, muis, munt, muur, muzieknoot, neus, noot, onweer, oog, oor, paard, palet, palmboom, pannenkoek, papier, paraplu, parkbank, pauw, peer, pen, pet, piano, pinda, pizza, plank, plant, plas, pleister, politie, pompoen, pop, potlood, prins, pyjama, raam, raket, regen, regenboog, reus, reuzenrad, ring, robot, roos, rugzak, rups, schaap, schaar, schelp, schilderij, schip, schoen, school, schrift, schroef, sinaasappel, sjaal, slak, slang, sleutel, slinger, slot, slurf, sneeuw, sneeuwbal, sneeuwpop, snoep, sok, speeltuin, spelcomputer, spiegel, spin, spons, station, stekker, ster, stift, stoel, storm, straat, strand, strik, taart, tand, tandenborstel, tas, taxi, telefoon, televisie, tent, theater, thee, thermometer, tijger, tomaat, tong, touw, tram, trein, trom, tulp, ui, uil, vaas, varken, verkeerslicht, vijver, vink, vis, vlag, vlieger, vliegtuig, vlinder, voet, voetbalschoen, vork, vos, vuur, watermeloen, wiel, winkel, wolf, wolk, worm, worst, wortel, zaadje, zaklamp, zebra, zebrapad, zee, zeehond, ziekenhuis, zon, zonnebloem, zonnebril, zonsopgang, zwaan, zwembad. Een ander plaatje kan alleen via een eigen beeldbank (`afbeelding`).
 
 ## Kaarten
 
 Kies een `ondergrond` uit de lijst en wijs met coördinaten aan: `"markeer": [{ "soort": "land", "lat": 46.8, "lon": 8.2 }]`.
-`soort` is `plaats` (een stip op de coördinaat), `land`, `provincie` (alleen op de kaart van één land), `rivier`, `meer` of `zee`.
-Bij een land, provincie, meer of zee kies je een punt midden in het gebied, niet bij de rand of de kust. Bij een rivier een punt op de rivier, niet bij een samenvloeiing.
+`soort` is `plaats` (een stip op de coördinaat), `land`, `provincie` (alleen op de kaart van één land), `gebied` (alleen op `NL`), `rivier`, `meer` of `zee`.
+Bij een land, provincie, gebied, meer of zee kies je een punt midden in het gebied, niet bij de rand of de kust. Bij een rivier een punt op de rivier, niet bij een samenvloeiing.
 Op de kaart staan alleen de grotere rivieren en meren; een kleinere rivier kan alleen als `plaats`.
-Bij `kaart-aanwijzen` geef je `ondergrond`, `stippen` (`[{ "naam": "Parijs", "lat": 48.86, "lon": 2.35 }]`, minstens 2) en `antwoord` (de naam van de goede stip). Stippen die op een telefoon te dicht bij elkaar liggen, worden geweigerd: kies dan een kleinere ondergrond.
+De kaart `NL` is gedetailleerd: met het Markermeer, de Waal, de Nederrijn, de grote kanalen en de gebieden Twente, Achterhoek, Veluwe, Biesbosch, Zuid-Limburg, Zeeuws-Vlaanderen en Kop van Noord-Holland. Een streek zonder vaste grens (zoals de Randstad) vraag je als `plaats`.
+Inzoomen doe je met `uitsnede`: `[zuid, west, noord, oost]` in graden, bijvoorbeeld `[51.7, 4.95, 52.85, 7.1]` voor Oost-Nederland. Op `NL` kan dat tot ongeveer één provincie, op de andere ondergronden tot een derde van de breedte. Alles wat je aanwijst, ligt in de uitsnede. Een te smalle of platte uitsnede vult de app aan tot hij op een telefoon past.
+Bij `kaart-aanwijzen` geef je `ondergrond`, `stippen` (`[{ "naam": "Parijs", "lat": 48.86, "lon": 2.35 }]`, minstens 2), `antwoord` (de naam van de goede stip) en eventueel `uitsnede`. Stippen die op een telefoon te dicht bij elkaar liggen, worden geweigerd: kies dan een kleinere uitsnede of minder stippen die dicht bij elkaar liggen.
 Controleer elke coördinaat. Een coördinaat die in het verkeerde land ligt, valt de app niet op.
 
 Toegestane waarden voor `ondergrond`:
